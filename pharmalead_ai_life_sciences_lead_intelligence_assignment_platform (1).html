@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaLead AI — Life Sciences Lead Intelligence &amp; Assignment Platform</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface-page: #f5f5f4;
+      --surface-card: #ffffff;
+      --surface-subtle: #fafaf9;
+      --border-soft: #e7e5e4;
+      --ink-primary: #18181b;
+      --ink-secondary: #52525b;
+    }
+    body.theme-dark {
+      --surface-page: #09090b;
+      --surface-card: #18181b;
+      --surface-subtle: #27272a;
+      --border-soft: #27272a;
+      --ink-primary: #fafafa;
+      --ink-secondary: #a1a1aa;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-page);
+      color: var(--ink-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+    }
+    .panel {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    body.theme-dark .text-zinc-900,
+    body.theme-dark .text-zinc-800 {
+      color: #fafafa !important;
+    }
+    body.theme-dark .text-zinc-700,
+    body.theme-dark .text-zinc-600 {
+      color: #d4d4d8 !important;
+    }
+    body.theme-dark .text-zinc-500 {
+      color: #a1a1aa !important;
+    }
+    body.theme-dark .bg-white,
+    body.theme-dark .bg-stone-50,
+    body.theme-dark .bg-zinc-50,
+    body.theme-dark .bg-zinc-100 {
+      background-color: #18181b !important;
+    }
+    body.theme-dark .border-stone-200,
+    body.theme-dark .border-zinc-200,
+    body.theme-dark .border-zinc-100 {
+      border-color: #27272a !important;
+    }
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background-color: #09090b !important;
+      color: #fafafa !important;
+      border-color: #3f3f46 !important;
+    }
+    .pill-tab.active {
+      background-color: #18181b;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    body.theme-dark .pill-tab.active {
+      background-color: #10b981;
+      color: #09090b;
+    }
+    .pill-tab:not(.active) {
+      color: var(--ink-secondary);
+    }
+    .pill-tab:not(.active):hover {
+      background-color: rgba(161, 161, 170, 0.14);
+      color: var(--ink-primary);
+    }
+    input[type="range"] {
+      accent-color: #059669;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Clean Editorial Top Command Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-heading font-bold text-base tracking-tight text-zinc-900 leading-none">PharmaLead AI</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Life Sciences Platform</span>
+            </div>
+            <p class="text-[11px] text-zinc-500 hidden md:block leading-tight mt-0.5">Lead Qualification, Intelligent Assignment &amp; Opportunity Acceleration</p>
+          </div>
+        </div>
+
+        <!-- Right Utility Controls -->
+        <div class="flex items-center gap-2">
+          <select id="rbac-role-select" aria-label="Role-based access view" class="hidden md:block text-xs font-medium rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="manager">Role: Sales Manager</option>
+            <option value="rep">Role: Field Rep</option>
+            <option value="compliance">Role: Compliance Officer</option>
+          </select>
+
+          <button type="button" id="btn-open-background" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-700 text-xs font-medium transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-600"></i> Context
+          </button>
+
+          <button type="button" id="btn-toggle-theme" class="p-2 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-600 transition" aria-label="Toggle dark mode" title="Switch Light / Dark Theme">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button type="button" id="btn-notifications" class="relative p-2 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-600 transition" aria-label="Notifications">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+            </button>
+            <div id="notif-panel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-stone-200 z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+                <span class="text-xs font-bold text-zinc-900">Notifications &amp; Escalations</span>
+                <button type="button" id="btn-mark-read" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900">Mark all read</button>
+              </div>
+              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-stone-200 text-xs"></div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-header-quick-assign" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Smart Assign</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Horizontal Segmented Navigation Strip -->
+      <nav class="py-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-stone-200/70" aria-label="Workspace sections">
+        <button type="button" data-tab="dashboard" class="pill-tab active whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Overview
+        </button>
+        <button type="button" data-tab="capture" class="pill-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="scan-text" class="w-3.5 h-3.5"></i> Lead Capture &amp; Dedup
+        </button>
+        <button type="button" data-tab="leads" class="pill-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> AI Qualification
+        </button>
+        <button type="button" data-tab="routing" class="pill-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> Rep Routing &amp; Leave
+        </button>
+        <button type="button" data-tab="accelerator" class="pill-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="bot" class="w-3.5 h-3.5"></i> GenAI Copilot
+        </button>
+        <button type="button" data-tab="data" class="pill-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Import / Export
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Mystery Challenge Strip (Clean Minimalist Alert Card) -->
+    <section id="mystery-banner" class="rounded-2xl p-4 sm:p-5 border transition-all"></section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: OVERVIEW & ANALYTICS DASHBOARD                                -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- KPI Metrics Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-grid"></div>
+
+      <!-- 5-Stage Lifecycle Pipeline Stepper -->
+      <div class="panel rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">End-to-End Intelligent Lead Lifecycle</span>
+          <span class="text-[11px] text-zinc-500">Click any stage to jump in</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button type="button" data-jump="capture" class="text-left p-3 rounded-xl bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 transition">
+            <div class="text-[10px] font-bold text-emerald-700">01 &middot; CAPTURE</div>
+            <div class="text-xs font-bold text-zinc-900 mt-0.5">Omnichannel Intake</div>
+          </button>
+          <button type="button" data-jump="capture" class="text-left p-3 rounded-xl bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 transition">
+            <div class="text-[10px] font-bold text-emerald-700">02 &middot; ENRICH</div>
+            <div class="text-xs font-bold text-zinc-900 mt-0.5">NLP &amp; Deduplication</div>
+          </button>
+          <button type="button" data-jump="leads" class="text-left p-3 rounded-xl bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 transition">
+            <div class="text-[10px] font-bold text-emerald-700">03 &middot; QUALIFY</div>
+            <div class="text-xs font-bold text-zinc-900 mt-0.5">Explainable AI Score</div>
+          </button>
+          <button type="button" data-jump="routing" class="text-left p-3 rounded-xl bg-stone-50 hover:bg-emerald-50/70 border border-stone-200 transition">
+            <div class="text-[10px] font-bold text-emerald-700">04 &middot; ASSIGN</div>
+            <div class="text-xs font-bold text-zinc-900 mt-0.5">Leave-Aware Routing</div>
+          </button>
+          <button type="button" data-jump="accelerator" class="text-left p-3 rounded-xl bg-stone-50 hover:bg-blue-50/70 border border-stone-200 transition col-span-2 sm:col-span-1">
+            <div class="text-[10px] font-bold text-blue-700">05 &middot; ACCELERATE</div>
+            <div class="text-xs font-bold text-zinc-900 mt-0.5">GenAI Copilot &amp; NBA</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- High-Priority Triage + Audit Log (Put Actionable Table Above Charts for Crisp Executive UX) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900">High-Priority &amp; At-Risk Opportunities</h2>
+              <p class="text-xs text-zinc-500">Ranked by assignment urgency, AI qualification score, and conversion forecast</p>
+            </div>
+            <button type="button" id="btn-view-all-leads" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+              View All Leads <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                  <th class="py-2 pr-3">Organization &amp; Territory</th>
+                  <th class="py-2 px-2">Score</th>
+                  <th class="py-2 px-2">Conv.</th>
+                  <th class="py-2 px-2">Value</th>
+                  <th class="py-2 px-2">Owner</th>
+                  <th class="py-2 pl-2 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-priority-tbody" class="divide-y divide-stone-200/70 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900">Routing &amp; Compliance Log</h2>
+              <p class="text-[11px] text-zinc-500">Live explainable assignment trail</p>
+            </div>
+            <button type="button" id="btn-clear-log" class="text-[11px] font-medium text-zinc-500 hover:text-zinc-800">Clear</button>
+          </div>
+          <div id="audit-log-list" class="space-y-2.5 overflow-y-auto max-h-80 pr-1 flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="panel rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900">Pipeline Distribution</h2>
+              <p class="text-[11px] text-zinc-500">Assigned vs. stranded on-leave value</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-stone-100 text-zinc-700" id="chart-pipeline-badge">₹0 Cr</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="pipelineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900">Rep Capacity &amp; Leave Load</h2>
+              <p class="text-[11px] text-zinc-500">Workload balance across active reps</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200" id="chart-rep-badge">4 Active / 2 Leave</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="capacityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900">Territory Performance</h2>
+              <p class="text-[11px] text-zinc-500">Pipeline value (₹ Lakhs) by region</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">Live</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="territoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: LEAD CAPTURE, NLP ENRICHMENT & DUPLICATE CONSOLIDATION        -->
+    <!-- ===================================================================== -->
+    <section id="view-capture" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="panel rounded-2xl p-5 space-y-4">
+          <div>
+            <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-2">
+              <i data-lucide="scan-text" class="w-4 h-4 text-emerald-600"></i>
+              AI Lead Capture &amp; NLP Enrichment
+            </h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Paste an unstructured hospital inquiry, conference note, or email to extract structured pharma lead attributes</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-sample-text="1" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 text-zinc-700 hover:text-emerald-800 text-[11px] font-semibold transition">Sample: Bengaluru Oncology Hospital</button>
+              <button type="button" data-sample-text="2" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 text-zinc-700 hover:text-emerald-800 text-[11px] font-semibold transition">Sample: Hyderabad Diagnostic Lab</button>
+              <button type="button" data-sample-text="3" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 text-zinc-700 hover:text-emerald-800 text-[11px] font-semibold transition">Sample: Mumbai Vaccine Distributor</button>
+            </div>
+            <textarea id="nlp-raw-input" rows="4" placeholder="Paste raw inquiry, business card text, or conference lead note here..." class="w-full rounded-xl border border-stone-200 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            <button type="button" id="btn-run-nlp" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Extract &amp; Enrich Fields with AI
+            </button>
+          </div>
+
+          <form id="capture-lead-form" class="space-y-3 pt-3 border-t border-stone-200 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-org">Organization Name *</label>
+                <input id="cap-org" required type="text" placeholder="e.g., Manipal Oncology Center" class="w-full rounded-lg border border-stone-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-contact">Contact / HCP Name *</label>
+                <input id="cap-contact" required type="text" placeholder="e.g., Dr. Kavitha Nair" class="w-full rounded-lg border border-stone-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-org-type">Organization Type</label>
+                <select id="cap-org-type" class="w-full rounded-lg border border-stone-200 px-2.5 py-2 bg-white">
+                  <option value="Hospital">Hospital</option>
+                  <option value="Diagnostic Lab">Diagnostic Lab</option>
+                  <option value="Distributor">Distributor</option>
+                  <option value="Clinic">Clinic</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                  <option value="Research Institute">Research Institute</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-therapy">Product / Therapy</label>
+                <select id="cap-therapy" class="w-full rounded-lg border border-stone-200 px-2.5 py-2 bg-white">
+                  <option value="Oncology">Oncology</option>
+                  <option value="Diagnostics">Diagnostics</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Vaccines">Vaccines</option>
+                  <option value="Rare Diseases">Rare Diseases</option>
+                  <option value="Neurology">Neurology</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-territory">Territory</label>
+                <select id="cap-territory" class="w-full rounded-lg border border-stone-200 px-2.5 py-2 bg-white">
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Shivamogga & Mysuru">Shivamogga &amp; Mysuru</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Delhi NCR">Delhi NCR</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-channel">Lead Channel</label>
+                <select id="cap-channel" class="w-full rounded-lg border border-stone-200 px-2.5 py-2 bg-white">
+                  <option value="Website Inquiry">Website Inquiry</option>
+                  <option value="Medical Conference">Medical Conference</option>
+                  <option value="Digital Campaign">Digital Campaign</option>
+                  <option value="Field Sales Team">Field Sales Team</option>
+                  <option value="Distributor Network">Distributor Network</option>
+                  <option value="Scientific Webinar">Scientific Webinar</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-intent">Purchase Intent</label>
+                <select id="cap-intent" class="w-full rounded-lg border border-stone-200 px-2.5 py-2 bg-white">
+                  <option value="Demo Request">Demo Request</option>
+                  <option value="Quotation Request">Quotation Request</option>
+                  <option value="Product Inquiry">Product Inquiry</option>
+                  <option value="Scientific Brochure">Scientific Brochure</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1" for="cap-value">Est. Value (₹ Lakhs)</label>
+                <input id="cap-value" type="number" min="5" step="5" value="85" class="w-full rounded-lg border border-stone-200 px-2.5 py-2" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <label class="inline-flex items-center gap-2 text-xs text-zinc-700 font-medium">
+                <input id="cap-consent" type="checkbox" checked class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500" />
+                Verified Promotional Consent (Compliance)
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs text-zinc-700 font-medium">
+                <input id="cap-auto-assign" type="checkbox" checked class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500" />
+                Auto-Assign Active Rep
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition">
+              Capture, Qualify &amp; Route Lead
+            </button>
+          </form>
+        </div>
+
+        <div class="panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-2">
+                  <i data-lucide="copy-check" class="w-4 h-4 text-amber-600"></i>
+                  Duplicate Detection &amp; Consolidation
+                </h2>
+                <p class="text-xs text-zinc-500 mt-0.5">Prevents multiple reps from contacting the same HCP or hospital across channels</p>
+              </div>
+              <span id="dup-count-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800">0 Pairs</span>
+            </div>
+
+            <div id="duplicate-pairs-list" class="space-y-3"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1.5">
+            <div class="font-bold text-zinc-800 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              Omnichannel Compliance &amp; Privacy Guardrails
+            </div>
+            <p class="text-[11px] text-zinc-600 leading-relaxed">
+              Every captured lead is checked against normalized organization names, territories, and contact identities. Consent flags enforce promotional communication rules automatically.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: AI QUALIFICATION & EXPLAINABLE SCORING                        -->
+    <!-- ===================================================================== -->
+    <section id="view-leads" class="hidden space-y-6">
+      <div class="panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-600"></i>
+              Configurable AI Qualification Scoring Engine
+            </h2>
+            <p class="text-xs text-zinc-500">Adjust factor weights to dynamically re-score and re-rank every pharmaceutical lead</p>
+          </div>
+          <button type="button" id="btn-reset-weights" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-zinc-700 hover:bg-stone-50 transition">
+            Reset Default Weights
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-zinc-700">Business Potential</span>
+              <span id="w-potential-val" class="text-emerald-700">25%</span>
+            </div>
+            <input id="w-potential" type="range" min="5" max="50" value="25" class="w-full" />
+          </div>
+          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-zinc-700">Purchase Intent</span>
+              <span id="w-intent-val" class="text-emerald-700">25%</span>
+            </div>
+            <input id="w-intent" type="range" min="5" max="50" value="25" class="w-full" />
+          </div>
+          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-zinc-700">Engagement Level</span>
+              <span id="w-engagement-val" class="text-emerald-700">20%</span>
+            </div>
+            <input id="w-engagement" type="range" min="5" max="50" value="20" class="w-full" />
+          </div>
+          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-zinc-700">Org &amp; Product Fit</span>
+              <span id="w-fit-val" class="text-emerald-700">15%</span>
+            </div>
+            <input id="w-fit" type="range" min="5" max="50" value="15" class="w-full" />
+          </div>
+          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-zinc-700">Historical History</span>
+              <span id="w-history-val" class="text-emerald-700">15%</span>
+            </div>
+            <input id="w-history" type="range" min="5" max="50" value="15" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <div class="relative flex-1 min-w-[190px] max-w-xs">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="lead-search" type="text" placeholder="Search hospital, HCP, therapy..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <select id="filter-priority" class="text-xs rounded-lg border border-stone-200 px-2.5 py-1.5 bg-white">
+              <option value="all">All Priorities</option>
+              <option value="High">High Priority (&ge;75)</option>
+              <option value="Medium">Medium (55–74)</option>
+              <option value="Nurture">Nurture (&lt;55)</option>
+            </select>
+            <select id="filter-status" class="text-xs rounded-lg border border-stone-200 px-2.5 py-1.5 bg-white">
+              <option value="all">All Assignment Status</option>
+              <option value="stranded">Stranded / Pending</option>
+              <option value="assigned">Assigned (Active)</option>
+              <option value="stalled">Stalled Opportunities</option>
+            </select>
+            <select id="filter-therapy" class="text-xs rounded-lg border border-stone-200 px-2.5 py-1.5 bg-white">
+              <option value="all">All Therapeutic Areas</option>
+              <option value="Oncology">Oncology</option>
+              <option value="Diagnostics">Diagnostics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Vaccines">Vaccines</option>
+              <option value="Rare Diseases">Rare Diseases</option>
+              <option value="Neurology">Neurology</option>
+            </select>
+          </div>
+          <span id="leads-count-label" class="text-xs font-semibold text-zinc-500">Showing 0 leads</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                <th class="py-2.5 pr-3">Organization &amp; Stakeholder</th>
+                <th class="py-2.5 px-2.5">Segment, Therapy &amp; Channel</th>
+                <th class="py-2.5 px-2.5">Value &amp; Consent</th>
+                <th class="py-2.5 px-2.5">Explainable AI Score</th>
+                <th class="py-2.5 px-2.5">Assigned Rep</th>
+                <th class="py-2.5 pl-2.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="full-leads-tbody" class="divide-y divide-stone-200/70 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: INTELLIGENT ASSIGNMENT & LEAVE SIMULATOR                      -->
+    <!-- ===================================================================== -->
+    <section id="view-routing" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-zinc-900">Intelligent Lead Assignment &amp; Leave Simulator</h2>
+          <p class="text-xs text-zinc-500">Matches territory, therapeutic specialization, segment expertise, workload &amp; availability — toggle any rep's leave status live</p>
+        </div>
+        <button type="button" id="btn-routing-run-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-xs">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Auto-Assign All Stranded Leads
+        </button>
+      </div>
+
+      <div id="reps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="panel rounded-2xl p-5">
+        <div class="mb-4">
+          <h3 class="text-sm font-bold text-zinc-900">Explainable AI Suitability Matrix (Active Reps &times; High-Priority Leads)</h3>
+          <p class="text-xs text-zinc-500">Formula: Therapeutic Expertise (35%) + Territory Proximity (25%) + Segment Expertise (15%) + Available Capacity (15%) + Win Rate (10%). Click any cell to override.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs" id="suitability-matrix-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: GENAI OPPORTUNITY ACCELERATOR & SALES COPILOT                 -->
+    <!-- ===================================================================== -->
+    <section id="view-accelerator" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-3 panel rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-zinc-900">Opportunities</h2>
+            <p class="text-[11px] text-zinc-500">Select a lead for GenAI playbook</p>
+          </div>
+          <div id="accelerator-lead-list" class="space-y-2 max-h-[560px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4" id="accelerator-detail"></div>
+
+        <div class="lg:col-span-4 panel rounded-2xl p-4 flex flex-col h-[620px]">
+          <div class="pb-3 border-b border-stone-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold text-zinc-900">PharmaLead GenAI Copilot</h3>
+                <p class="text-[10px] text-zinc-500">Query leads, reps, risks &amp; next best actions</p>
+              </div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+
+          <div id="copilot-messages" class="flex-1 overflow-y-auto py-3 space-y-2.5 text-xs pr-1"></div>
+
+          <div class="pt-2 border-t border-stone-200 space-y-2">
+            <div class="flex flex-wrap gap-1">
+              <button type="button" data-copilot-q="Which high-priority leads are stranded?" class="px-2 py-1 rounded-md bg-stone-100 hover:bg-emerald-50 text-[10px] font-semibold text-zinc-700">Stranded leads?</button>
+              <button type="button" data-copilot-q="Summarize ABC Multispecialty Hospital" class="px-2 py-1 rounded-md bg-stone-100 hover:bg-emerald-50 text-[10px] font-semibold text-zinc-700">ABC Hospital brief</button>
+              <button type="button" data-copilot-q="Which opportunities are stalled?" class="px-2 py-1 rounded-md bg-stone-100 hover:bg-emerald-50 text-[10px] font-semibold text-zinc-700">Stalled deals?</button>
+              <button type="button" data-copilot-q="Show best active reps by capacity" class="px-2 py-1 rounded-md bg-stone-100 hover:bg-emerald-50 text-[10px] font-semibold text-zinc-700">Rep capacity</button>
+            </div>
+            <form id="copilot-form" class="flex gap-1.5">
+              <input id="copilot-input" type="text" placeholder="Ask about any lead, rep, or territory..." class="flex-1 rounded-lg border border-stone-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: IMPORT / EXPORT & PUBLIC DEPLOYMENT                           -->
+    <!-- ===================================================================== -->
+    <section id="view-data" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-zinc-900 flex items-center gap-2">
+                <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
+                Import Leads (CSV or JSON)
+              </h2>
+              <p class="text-xs text-zinc-500 mt-0.5">Upload CRM exports or conference registration sheets</p>
+            </div>
+            <button type="button" id="btn-download-template" class="px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-zinc-700 hover:bg-stone-50">
+              Sample CSV
+            </button>
+          </div>
+
+          <div class="border-2 border-dashed border-stone-300 rounded-xl p-5 text-center hover:border-emerald-400 transition">
+            <input type="file" id="file-import-input" accept=".csv,.json" class="hidden" />
+            <i data-lucide="file-spreadsheet" class="w-8 h-8 text-zinc-400 mx-auto mb-2"></i>
+            <p class="text-xs font-semibold text-zinc-700">Upload .CSV or .JSON Lead File</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Fields: account, contact, orgType, therapy, territory, channel, intent, valueLakhs</p>
+            <button type="button" id="btn-trigger-upload" class="mt-3 px-4 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+              Choose File
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button type="button" id="btn-export-csv" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-xs">
+              <i data-lucide="table" class="w-4 h-4"></i> Export Assignments (.CSV)
+            </button>
+            <button type="button" id="btn-export-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-800 text-xs font-semibold transition">
+              <i data-lucide="code" class="w-4 h-4"></i> Export Full State (.JSON)
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 space-y-4 bg-zinc-900 text-white border border-zinc-800">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+              Public Hosting &amp; Open-Source Sharing
+            </h2>
+            <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Single-File App</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            This self-contained application includes all six Life Sciences CRM modules plus the two-reps-on-leave reassignment engine. Publish it publicly in under a minute:
+          </p>
+          <ol class="text-xs text-zinc-200 space-y-2 list-decimal list-inside">
+            <li><strong class="text-white">GitHub Pages:</strong> Commit this file as <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-emerald-300">index.html</code> with your <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-emerald-300">README.md</code>, then enable <em>Settings &rarr; Pages &rarr; Deploy from main</em>.</li>
+            <li><strong class="text-white">Netlify Drop:</strong> Drag the folder containing <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-emerald-300">index.html</code> onto <span class="text-emerald-300 font-medium">app.netlify.com/drop</span> for an instant HTTPS URL.</li>
+            <li><strong class="text-white">Documentation:</strong> Download the pre-filled <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-emerald-300">README.md</code> below covering architecture, scoring weights, and usage.</li>
+          </ol>
+          <button type="button" id="btn-download-readme" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Download README.md
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Industry Context / Problem Background Modal -->
+  <div id="background-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">Industry Context</span>
+          <h3 class="text-lg font-heading font-bold text-zinc-900 mt-1">Life Sciences Lead Management Challenges</h3>
+        </div>
+        <button type="button" id="btn-close-background" class="p-1.5 rounded-lg text-zinc-400 hover:bg-stone-100 hover:text-zinc-700" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        The Life Sciences and Pharmaceutical industry engages a diverse ecosystem of <strong>healthcare professionals (HCPs), hospitals, clinics, diagnostic laboratories, pharmacies, distributors, and research institutions</strong>.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+          <h4 class="font-bold text-zinc-900 flex items-center gap-1.5"><i data-lucide="radio" class="w-4 h-4 text-emerald-600"></i> 6 Omnichannel Lead Sources</h4>
+          <ul class="space-y-1.5 text-[11px] text-zinc-600 list-disc list-inside">
+            <li>Medical conferences, healthcare exhibitions &amp; events</li>
+            <li>Digital campaigns, websites &amp; social media</li>
+            <li>Medical representatives &amp; field sales teams</li>
+            <li>Distributor &amp; channel partner networks</li>
+            <li>Webinars, product demos &amp; scientific engagements</li>
+            <li>Inbound business inquiries &amp; institutional partnerships</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200/70 space-y-2">
+          <h4 class="font-bold text-zinc-900 flex items-center gap-1.5"><i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600"></i> 6 Core Industry Bottlenecks</h4>
+          <ul class="space-y-1.5 text-[11px] text-zinc-600 list-disc list-inside">
+            <li><strong>Lead Qualification:</strong> Identifying high-potential accounts by specialty &amp; intent</li>
+            <li><strong>Lead Assignment:</strong> Manual delays, duplicates, uneven loads &amp; mismatches</li>
+            <li><strong>Opportunity Identification:</strong> Missed deals from late follow-ups</li>
+            <li><strong>Sales Productivity:</strong> Heavy manual research &amp; data entry</li>
+            <li><strong>Fragmented Data:</strong> Siloed CRMs, spreadsheets &amp; event tools</li>
+            <li><strong>Compliance:</strong> Strict privacy, consent &amp; promotional rules</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button type="button" id="btn-close-bg-bottom" class="px-4 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // INITIAL DATASET — PHARMA LEAD INTELLIGENCE & 2-REPS-ON-LEAVE CHALLENGE
+    // =========================================================================
+    const INITIAL_REPS = [
+      {
+        id: 'rep-1',
+        name: 'Dr. Ananya Rao',
+        credentials: 'PharmD',
+        title: 'Senior Oncology & Diagnostics Specialist',
+        specialties: ['Oncology', 'Diagnostics'],
+        segments: ['Hospital', 'Diagnostic Lab', 'Research Institute'],
+        territories: ['Bengaluru', 'Shivamogga & Mysuru'],
+        winRate: 86,
+        maxCapacity: 7,
+        baseLoad: 2,
+        status: 'on_leave',
+        leaveReason: 'Emergency Medical Leave (Just Started)'
+      },
+      {
+        id: 'rep-2',
+        name: 'Vikram Deshmukh',
+        credentials: 'MBA Pharma',
+        title: 'Principal Cardiology & Vaccines Key Account Lead',
+        specialties: ['Cardiology', 'Vaccines', 'Rare Diseases'],
+        segments: ['Hospital', 'Distributor', 'Pharmacy'],
+        territories: ['Mumbai', 'Delhi NCR'],
+        winRate: 83,
+        maxCapacity: 7,
+        baseLoad: 2,
+        status: 'on_leave',
+        leaveReason: 'Family Leave (Just Started)'
+      },
+      {
+        id: 'rep-3',
+        name: 'Priya Menon',
+        credentials: 'M.Pharm',
+        title: 'Enterprise Oncology & Hospital Account Manager',
+        specialties: ['Oncology', 'Diagnostics', 'Rare Diseases'],
+        segments: ['Hospital', 'Research Institute', 'Diagnostic Lab'],
+        territories: ['Bengaluru', 'Chennai', 'Shivamogga & Mysuru'],
+        winRate: 89,
+        maxCapacity: 8,
+        baseLoad: 2,
+        status: 'active',
+        leaveReason: ''
+      },
+      {
+        id: 'rep-4',
+        name: 'Rohan Kulkarni',
+        credentials: 'B.Pharm, MBA',
+        title: 'West & South Cardiology & Vaccines Lead',
+        specialties: ['Cardiology', 'Vaccines', 'Neurology'],
+        segments: ['Hospital', 'Distributor', 'Clinic'],
+        territories: ['Mumbai', 'Bengaluru', 'Hyderabad'],
+        winRate: 84,
+        maxCapacity: 8,
+        baseLoad: 2,
+        status: 'active',
+        leaveReason: ''
+      },
+      {
+        id: 'rep-5',
+        name: 'Dr. Siddharth Iyer',
+        credentials: 'PhD Biotech',
+        title: 'Diagnostics & Rare Disease Territory Lead',
+        specialties: ['Diagnostics', 'Rare Diseases', 'Oncology'],
+        segments: ['Diagnostic Lab', 'Hospital', 'Research Institute'],
+        territories: ['Hyderabad', 'Bengaluru', 'Chennai'],
+        winRate: 85,
+        maxCapacity: 8,
+        baseLoad: 1,
+        status: 'active',
+        leaveReason: ''
+      },
+      {
+        id: 'rep-6',
+        name: 'Meera Krishnan',
+        credentials: 'MS Health Mgmt',
+        title: 'Institutional & Channel Distribution Lead',
+        specialties: ['Vaccines', 'Cardiology', 'Neurology'],
+        segments: ['Distributor', 'Pharmacy', 'Hospital', 'Clinic'],
+        territories: ['Delhi NCR', 'Mumbai', 'Chennai'],
+        winRate: 81,
+        maxCapacity: 8,
+        baseLoad: 2,
+        status: 'active',
+        leaveReason: ''
+      }
+    ];
+
+    const INITIAL_LEADS = [
+      {
+        id: 'PL-101',
+        account: 'ABC Multispecialty Hospital',
+        contact: 'Dr. Rajeshwar Shetty',
+        role: 'Head of Oncology Diagnostics',
+        orgType: 'Hospital',
+        therapy: 'Oncology',
+        territory: 'Bengaluru',
+        channel: 'Website Inquiry',
+        intent: 'Demo Request',
+        valueLakhs: 145,
+        stage: 'P&T Committee Review',
+        daysInactive: 2,
+        consent: 'Opted-In',
+        potentialScore: 95,
+        intentScore: 94,
+        engagementScore: 90,
+        fitScore: 96,
+        historyScore: 88,
+        assignedRepId: 'rep-1',
+        previousRepId: null,
+        matchScore: null,
+        matchReason: 'Original owner (Dr. Ananya Rao) just went on medical leave.',
+        checklist: [
+          { id: 'c1', text: 'Send compliant warm handoff intro within 24 hours', done: false },
+          { id: 'c2', text: 'Schedule oncology diagnostics portfolio product discussion', done: false },
+          { id: 'c3', text: 'Share Phase III clinical validation & Bengaluru reference sites', done: true }
+        ]
+      },
+      {
+        id: 'PL-102',
+        account: 'Sahyadri Heart & Vascular Institute',
+        contact: 'Dr. Ashwini Deshpande',
+        role: 'Chief of Interventional Cardiology',
+        orgType: 'Hospital',
+        therapy: 'Cardiology',
+        territory: 'Mumbai',
+        channel: 'Medical Conference',
+        intent: 'Quotation Request',
+        valueLakhs: 128,
+        stage: 'Formulary Evaluation',
+        daysInactive: 9,
+        consent: 'Opted-In',
+        potentialScore: 92,
+        intentScore: 91,
+        engagementScore: 86,
+        fitScore: 90,
+        historyScore: 84,
+        assignedRepId: 'rep-2',
+        previousRepId: null,
+        matchScore: null,
+        matchReason: 'Original owner (Vikram Deshmukh) just went on family leave.',
+        checklist: [
+          { id: 'c1', text: 'Execute urgent continuity call to prevent stalled deal risk', done: false },
+          { id: 'c2', text: 'Deliver revised institutional pricing quotation for Q1', done: false },
+          { id: 'c3', text: 'Confirm cardiac outcomes trial dossier delivery', done: true }
+        ]
+      },
+      {
+        id: 'PL-103',
+        account: 'Nanjappa Life Sciences & Diagnostic Hub',
+        contact: 'Dr. Pradeep Gowda',
+        role: 'Director of Molecular Pathology',
+        orgType: 'Diagnostic Lab',
+        therapy: 'Diagnostics',
+        territory: 'Shivamogga & Mysuru',
+        channel: 'Hospital/Lab Inquiry',
+        intent: 'Demo Request',
+        valueLakhs: 92,
+        stage: 'Technical Evaluation',
+        daysInactive: 3,
+        consent: 'Opted-In',
+        potentialScore: 86,
+        intentScore: 92,
+        engagementScore: 85,
+        fitScore: 91,
+        historyScore: 80,
+        assignedRepId: 'rep-1',
+        previousRepId: null,
+        matchScore: null,
+        matchReason: 'Original owner (Dr. Ananya Rao) just went on medical leave.',
+        checklist: [
+          { id: 'c1', text: 'Introduce reassigned Karnataka diagnostics specialist', done: false },
+          { id: 'c2', text: 'Confirm NABL assay validation kit dispatch', done: true },
+          { id: 'c3', text: 'Schedule lab turnaround benchmark walkthrough', done: false }
+        ]
+      },
+      {
+        id: 'PL-104',
+        account: 'Apex MedSupply Pharma Distributors',
+        contact: 'Suresh Agarwal',
+        role: 'VP Cold-Chain Procurement',
+        orgType: 'Distributor',
+        therapy: 'Vaccines',
+        territory: 'Mumbai',
+        channel: 'Distributor Network',
+        intent: 'Quotation Request',
+        valueLakhs: 115,
+        stage: 'Procurement RFP',
+        daysInactive: 4,
+        consent: 'Opted-In',
+        potentialScore: 90,
+        intentScore: 88,
+        engagementScore: 82,
+        fitScore: 89,
+        historyScore: 85,
+        assignedRepId: 'rep-2',
+        previousRepId: null,
+        matchScore: null,
+        matchReason: 'Original owner (Vikram Deshmukh) just went on family leave.',
+        checklist: [
+          { id: 'c1', text: 'Reassign RFP owner & notify procurement desk immediately', done: false },
+          { id: 'c2', text: 'Submit cold-chain stability & volume rebate tiers', done: true }
+        ]
+      },
+      {
+        id: 'PL-105',
+        account: 'Kaveri Rare Disease Research Center',
+        contact: 'Dr. Nandini Bhat',
+        role: 'Principal Investigator',
+        orgType: 'Research Institute',
+        therapy: 'Rare Diseases',
+        territory: 'Bengaluru',
+        channel: 'Scientific Webinar',
+        intent: 'Demo Request',
+        valueLakhs: 98,
+        stage: 'Clinical Trial Alignment',
+        daysInactive: 11,
+        consent: 'Opted-In',
+        potentialScore: 87,
+        intentScore: 85,
+        engagementScore: 89,
+        fitScore: 88,
+        historyScore: 79,
+        assignedRepId: 'rep-1',
+        previousRepId: null,
+        matchScore: null,
+        matchReason: 'Original owner (Dr. Ananya Rao) just went on medical leave.',
+        checklist: [
+          { id: 'c1', text: 'Re-engage stalled PI with MSL peer-to-peer briefing', done: false },
+          { id: 'c2', text: 'Share orphan-drug patient access program terms', done: false }
+        ]
+      },
+      {
+        id: 'PL-106',
+        account: 'Deccan Precision Genomics Lab',
+        contact: 'Dr. Arvind Reddy',
+        role: 'Chief Lab Officer',
+        orgType: 'Diagnostic Lab',
+        therapy: 'Diagnostics',
+        territory: 'Hyderabad',
+        channel: 'Digital Campaign',
+        intent: 'Demo Request',
+        valueLakhs: 84,
+        stage: 'Technical Evaluation',
+        daysInactive: 2,
+        consent: 'Opted-In',
+        potentialScore: 82,
+        intentScore: 86,
+        engagementScore: 84,
+        fitScore: 88,
+        historyScore: 82,
+        assignedRepId: 'rep-5',
+        previousRepId: null,
+        matchScore: 95,
+        matchReason: '95% AI match (Diagnostics specialist · Hyderabad territory · Diagnostic Lab expertise)',
+        checklist: [
+          { id: 'c1', text: 'Run live companion diagnostic workflow demo', done: true },
+          { id: 'c2', text: 'Finalize annual reagent supply forecast', done: false }
+        ]
+      },
+      {
+        id: 'PL-107',
+        account: 'Southern NeuroCare Specialty Clinic',
+        contact: 'Dr. Lakshmi Narayanan',
+        role: 'Senior Neurologist',
+        orgType: 'Clinic',
+        therapy: 'Neurology',
+        territory: 'Chennai',
+        channel: 'Field Sales Team',
+        intent: 'Product Inquiry',
+        valueLakhs: 54,
+        stage: 'Clinical Discovery',
+        daysInactive: 14,
+        consent: 'Pending Consent',
+        potentialScore: 68,
+        intentScore: 70,
+        engagementScore: 66,
+        fitScore: 74,
+        historyScore: 62,
+        assignedRepId: 'rep-6',
+        previousRepId: null,
+        matchScore: 86,
+        matchReason: '86% AI match (Neurology specialist · Chennai territory)',
+        checklist: [
+          { id: 'c1', text: 'Obtain explicit promotional opt-in consent before emailing', done: false },
+          { id: 'c2', text: 'Provide non-promotional scientific literature via MSL', done: false }
+        ]
+      },
+      {
+        id: 'PL-108',
+        account: 'Capital Metro Pharmacy Chain',
+        contact: 'Nikhil Verma',
+        role: 'Head of Specialty Procurement',
+        orgType: 'Pharmacy',
+        therapy: 'Vaccines',
+        territory: 'Delhi NCR',
+        channel: 'Website Inquiry',
+        intent: 'Quotation Request',
+        valueLakhs: 62,
+        stage: 'Formulary Evaluation',
+        daysInactive: 4,
+        consent: 'Opted-In',
+        potentialScore: 72,
+        intentScore: 78,
+        engagementScore: 71,
+        fitScore: 75,
+        historyScore: 70,
+        assignedRepId: 'rep-6',
+        previousRepId: null,
+        matchScore: 92,
+        matchReason: '92% AI match (Vaccines specialist · Delhi NCR territory · Pharmacy expertise)',
+        checklist: [
+          { id: 'c1', text: 'Review seasonal immunization supply schedule', done: true }
+        ]
+      },
+      {
+        id: 'PL-109',
+        account: 'Greenfield Community Clinic',
+        contact: 'Dr. Farhan Ali',
+        role: 'Medical Superintendent',
+        orgType: 'Clinic',
+        therapy: 'Cardiology',
+        territory: 'Hyderabad',
+        channel: 'Digital Campaign',
+        intent: 'Scientific Brochure',
+        valueLakhs: 22,
+        stage: 'Initial Discovery',
+        daysInactive: 6,
+        consent: 'Promotional Restricted',
+        potentialScore: 44,
+        intentScore: 48,
+        engagementScore: 52,
+        fitScore: 55,
+        historyScore: 45,
+        assignedRepId: 'rep-4',
+        previousRepId: null,
+        matchScore: 84,
+        matchReason: '84% AI match (Cardiology specialist · Hyderabad territory)',
+        checklist: [
+          { id: 'c1', text: 'Respect promotional restriction — medical education updates only', done: true }
+        ]
+      },
+      {
+        id: 'PL-110',
+        account: 'ABC Multispecialty Hospital',
+        contact: 'Dr. R. Shetty',
+        role: 'Oncology Department',
+        orgType: 'Hospital',
+        therapy: 'Oncology',
+        territory: 'Bengaluru',
+        channel: 'Medical Conference',
+        intent: 'Product Inquiry',
+        valueLakhs: 140,
+        stage: 'Initial Discovery',
+        daysInactive: 1,
+        consent: 'Opted-In',
+        potentialScore: 90,
+        intentScore: 82,
+        engagementScore: 78,
+        fitScore: 94,
+        historyScore: 80,
+        assignedRepId: 'rep-3',
+        previousRepId: null,
+        matchScore: 94,
+        matchReason: 'Potential duplicate of PL-101 captured via Medical Conference.',
+        checklist: [
+          { id: 'c1', text: 'Consolidate duplicate record before outreach', done: false }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      activeTab: 'dashboard',
+      role: 'manager',
+      darkMode: false,
+      reps: JSON.parse(JSON.stringify(INITIAL_REPS)),
+      leads: JSON.parse(JSON.stringify(INITIAL_LEADS)),
+      weights: { potential: 25, intent: 25, engagement: 20, fit: 15, history: 15 },
+      selectedAcceleratorLeadId: 'PL-101',
+      emailTone: 'handoff',
+      avgAssignmentTimeSec: 4200,
+      notifications: [
+        { id: 'n1', unread: true, type: 'alert', time: 'Just now', text: 'Mystery Challenge: Dr. Ananya Rao & Vikram Deshmukh just went on leave. 5 high-priority leads need reassignment.' },
+        { id: 'n2', unread: true, type: 'warning', time: '2m ago', text: 'Duplicate detected: ABC Multispecialty Hospital (Bengaluru) exists across Website & Medical Conference channels.' },
+        { id: 'n3', unread: true, type: 'warning', time: '5m ago', text: 'Stalled deal alert: 3 opportunities have had no activity for >7 days.' }
+      ],
+      auditLog: [
+        {
+          time: 'Just now',
+          type: 'alert',
+          title: 'Mystery Challenge Active: 2 Reps Went On Leave',
+          detail: 'Dr. Ananya Rao (Bengaluru/Oncology) & Vikram Deshmukh (Mumbai/Cardiology) are on leave. 5 high-priority leads (₹578L) require intelligent reassignment.'
+        }
+      ],
+      copilotMessages: [
+        {
+          sender: 'ai',
+          text: 'Hello! I am the PharmaLead GenAI Copilot. Ask me about stranded high-priority leads, specific hospitals (like ABC Multispecialty Hospital), stalled opportunities, or rep capacity.'
+        }
+      ]
+    };
+
+    let pipelineChartInstance = null;
+    let capacityChartInstance = null;
+    let territoryChartInstance = null;
+
+    // =========================================================================
+    // SCORING, CONVERSION PREDICTION & INTELLIGENT ASSIGNMENT ENGINE
+    // =========================================================================
+    function computeLeadScore(lead) {
+      const w = state.weights;
+      const totalW = (w.potential + w.intent + w.engagement + w.fit + w.history) || 1;
+      return Math.round(
+        (lead.potentialScore * w.potential +
+          lead.intentScore * w.intent +
+          lead.engagementScore * w.engagement +
+          lead.fitScore * w.fit +
+          lead.historyScore * w.history) / totalW
+      );
+    }
+
+    function getPriorityTier(score) {
+      if (score >= 75) return 'High';
+      if (score >= 55) return 'Medium';
+      return 'Nurture';
+    }
+
+    function computeConversionProb(lead) {
+      const score = computeLeadScore(lead);
+      const stalledPenalty = lead.daysInactive >= 8 ? 14 : 0;
+      const strandedPenalty = isLeadStranded(lead) ? 12 : 0;
+      const consentPenalty = lead.consent !== 'Opted-In' ? 8 : 0;
+      return Math.max(8, Math.min(96, Math.round(score * 0.92 - stalledPenalty - strandedPenalty - consentPenalty)));
+    }
+
+    function getRepById(id) {
+      return state.reps.find(r => r.id === id) || null;
+    }
+
+    function isLeadStranded(lead) {
+      if (!lead.assignedRepId) return true;
+      const rep = getRepById(lead.assignedRepId);
+      return !rep || rep.status === 'on_leave';
+    }
+
+    function getRepCurrentLoad(repId) {
+      const rep = getRepById(repId);
+      if (!rep) return 0;
+      return rep.baseLoad + state.leads.filter(l => l.assignedRepId === repId).length;
+    }
+
+    function computeSuitability(lead, rep, projectedLoadOverride = null) {
+      if (rep.status !== 'active') return { total: 0, reasons: ['On Leave'] };
+
+      const specMatch = rep.specialties.includes(lead.therapy);
+      const terrMatch = rep.territories.includes(lead.territory);
+      const segMatch = rep.segments.includes(lead.orgType);
+
+      const specScore = specMatch ? 100 : 35;
+      const terrScore = terrMatch ? 100 : 40;
+      const segScore = segMatch ? 100 : 50;
+
+      const currentLoad = projectedLoadOverride !== null ? projectedLoadOverride : getRepCurrentLoad(rep.id);
+      const freeSlots = Math.max(0, rep.maxCapacity - currentLoad);
+      const capScore = Math.round(Math.min(100, (freeSlots / (rep.maxCapacity || 1)) * 145));
+      const overloadPenalty = currentLoad >= rep.maxCapacity ? 25 : 0;
+
+      const total = Math.max(0, Math.min(99, Math.round(
+        specScore * 0.35 +
+        terrScore * 0.25 +
+        segScore * 0.15 +
+        capScore * 0.15 +
+        rep.winRate * 0.10 -
+        overloadPenalty
+      )));
+
+      const reasons = [];
+      if (specMatch) reasons.push(`${lead.therapy} specialist`);
+      if (terrMatch) reasons.push(`${lead.territory} territory`);
+      if (segMatch) reasons.push(`${lead.orgType} expertise`);
+      reasons.push(`${freeSlots} open slot${freeSlots === 1 ? '' : 's'}`);
+      return { total, reasons };
+    }
+
+    function detectDuplicatePairs() {
+      const pairs = [];
+      for (let i = 0; i < state.leads.length; i++) {
+        for (let j = i + 1; j < state.leads.length; j++) {
+          const a = state.leads[i];
+          const b = state.leads[j];
+          const nameA = a.account.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const nameB = b.account.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (nameA === nameB && a.territory === b.territory) {
+            pairs.push({ primary: a, duplicate: b, confidence: 97 });
+          }
+        }
+      }
+      return pairs;
+    }
+
+    function mergeDuplicatePair(primaryId, duplicateId) {
+      const p = state.leads.find(l => l.id === primaryId);
+      const d = state.leads.find(l => l.id === duplicateId);
+      if (!p || !d) return;
+
+      p.channel = `${p.channel} + ${d.channel}`;
+      p.engagementScore = Math.min(100, Math.max(p.engagementScore, d.engagementScore) + 5);
+      p.valueLakhs = Math.max(p.valueLakhs, d.valueLakhs);
+      state.leads = state.leads.filter(l => l.id !== duplicateId);
+
+      addNotification('success', `Consolidated duplicate lead ${d.id} into ${p.id} (${p.account}).`);
+      state.auditLog.unshift({
+        time: nowTime(),
+        type: 'success',
+        title: `Duplicate Consolidated: ${p.account}`,
+        detail: `Merged ${d.id} (${d.channel}) into ${p.id} to prevent multi-rep overlap.`
+      });
+      persistState();
+      renderAll();
+      showToast(`Merged duplicate record for ${p.account}!`, 'success');
+    }
+
+    function runIntelligentReassignment() {
+      const activeReps = state.reps.filter(r => r.status === 'active');
+      if (activeReps.length === 0) {
+        showToast('No active reps available! Mark at least one rep as Active.', 'error');
+        return;
+      }
+
+      const strandedLeads = state.leads
+        .filter(l => isLeadStranded(l))
+        .sort((a, b) => computeLeadScore(b) - computeLeadScore(a));
+
+      if (strandedLeads.length === 0) {
+        showToast('All leads are already assigned to active representatives.', 'info');
+        return;
+      }
+
+      const projectedLoads = {};
+      activeReps.forEach(r => { projectedLoads[r.id] = getRepCurrentLoad(r.id); });
+
+      let count = 0;
+      let totalLakhs = 0;
+
+      strandedLeads.forEach(lead => {
+        const oldRep = getRepById(lead.assignedRepId);
+        let bestRep = null, bestEval = null;
+        activeReps.forEach(rep => {
+          const ev = computeSuitability(lead, rep, projectedLoads[rep.id]);
+          if (!bestEval || ev.total > bestEval.total) {
+            bestEval = ev;
+            bestRep = rep;
+          }
+        });
+
+        if (bestRep) {
+          lead.previousRepId = lead.assignedRepId;
+          lead.assignedRepId = bestRep.id;
+          lead.matchScore = bestEval.total;
+          lead.matchReason = `${bestEval.total}% AI match (${bestEval.reasons.join(' · ')})`;
+          projectedLoads[bestRep.id] += 1;
+          count++;
+          totalLakhs += lead.valueLakhs;
+
+          state.auditLog.unshift({
+            time: nowTime(),
+            type: 'success',
+            title: `${lead.account} → ${bestRep.name} (${bestEval.total}% Fit)`,
+            detail: `Reassigned from ${oldRep ? oldRep.name + ' (On Leave)' : 'Unassigned'}. Explainable AI: ${bestEval.reasons.join(', ')}.`
+          });
+        }
+      });
+
+      state.avgAssignmentTimeSec = 1.4;
+      addNotification('success', `AI reassigned ${count} stranded high-priority leads (${formatINR(totalLakhs)}) in 1.4s with balanced rep capacity.`);
+      persistState();
+      renderAll();
+      showToast(`AI reassigned ${count} stranded leads (${formatINR(totalLakhs)} secured)!`, 'success');
+    }
+
+    function manualReassignLead(leadId, newRepId) {
+      const lead = state.leads.find(l => l.id === leadId);
+      const rep = getRepById(newRepId);
+      if (!lead || !rep) return;
+
+      const oldRep = getRepById(lead.assignedRepId);
+      const ev = computeSuitability(lead, rep);
+      lead.previousRepId = lead.assignedRepId;
+      lead.assignedRepId = rep.id;
+      lead.matchScore = ev.total;
+      lead.matchReason = `Manual override: ${ev.total}% AI fit (${ev.reasons.join(' · ')})`;
+
+      state.auditLog.unshift({
+        time: nowTime(),
+        type: 'info',
+        title: `Manual Override: ${lead.account} → ${rep.name}`,
+        detail: `Moved from ${oldRep ? oldRep.name : 'Unassigned'}. Suitability: ${ev.total}%.`
+      });
+      addNotification('info', `Reassigned ${lead.account} to ${rep.name} (${ev.total}% suitability).`);
+      persistState();
+      renderAll();
+      showToast(`Assigned ${lead.account} to ${rep.name}.`, 'info');
+    }
+
+    function toggleRepLeaveStatus(repId) {
+      const rep = getRepById(repId);
+      if (!rep) return;
+
+      if (rep.status === 'active') {
+        rep.status = 'on_leave';
+        rep.leaveReason = 'Unplanned Leave (Simulated)';
+        const affected = state.leads.filter(l => l.assignedRepId === rep.id);
+        affected.forEach(l => {
+          l.matchReason = `Owner (${rep.name}) just went on leave — awaiting reassignment.`;
+        });
+        state.auditLog.unshift({
+          time: nowTime(),
+          type: 'alert',
+          title: `${rep.name} Marked On Leave`,
+          detail: `${affected.length} assigned lead(s) flagged for AI reassignment.`
+        });
+        addNotification('alert', `${rep.name} went on leave! ${affected.length} lead(s) need immediate reassignment.`);
+        showToast(`${rep.name} is now On Leave. ${affected.length} lead(s) stranded.`, 'warning');
+      } else {
+        rep.status = 'active';
+        rep.leaveReason = '';
+        state.auditLog.unshift({
+          time: nowTime(),
+          type: 'info',
+          title: `${rep.name} Returned to Active Duty`,
+          detail: `Available for intelligent routing (capacity: ${rep.maxCapacity}).`
+        });
+        showToast(`${rep.name} is back Active.`, 'success');
+      }
+
+      persistState();
+      renderAll();
+    }
+
+    function resetDemoScenario() {
+      state.reps = JSON.parse(JSON.stringify(INITIAL_REPS));
+      state.leads = JSON.parse(JSON.stringify(INITIAL_LEADS));
+      state.weights = { potential: 25, intent: 25, engagement: 20, fit: 15, history: 15 };
+      state.selectedAcceleratorLeadId = 'PL-101';
+      state.avgAssignmentTimeSec = 4200;
+      state.auditLog = [
+        {
+          time: 'Just now',
+          type: 'alert',
+          title: 'Mystery Challenge Reset: 2 Reps On Leave',
+          detail: 'Dr. Ananya Rao & Vikram Deshmukh are on leave. 5 high-priority leads (₹578L) require intelligent reassignment.'
+        }
+      ];
+      addNotification('alert', 'Demo scenario reset to Mystery Challenge initial state.');
+      persistState();
+      renderAll();
+      showToast('Scenario reset to initial Mystery Challenge state.', 'info');
+    }
+
+    // =========================================================================
+    // HELPERS & PERSISTENCE
+    // =========================================================================
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatINR(lakhs) {
+      const n = Number(lakhs) || 0;
+      if (n >= 100) return '₹' + (n / 100).toFixed(2) + ' Cr';
+      return '₹' + Math.round(n) + ' L';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function addNotification(type, text) {
+      state.notifications.unshift({ id: 'n-' + Date.now(), unread: true, type, time: nowTime(), text });
+      state.notifications = state.notifications.slice(0, 15);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        warning: 'bg-amber-900 text-white border-amber-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-zinc-900 text-white border-zinc-700'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl border text-xs font-medium shadow-lg transition-all ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem('pharmalead_platform_v4', JSON.stringify({
+          reps: state.reps,
+          leads: state.leads,
+          weights: state.weights,
+          darkMode: state.darkMode,
+          avgAssignmentTimeSec: state.avgAssignmentTimeSec,
+          auditLog: state.auditLog.slice(0, 25)
+        }));
+      } catch (e) {}
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('pharmalead_platform_v4');
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (Array.isArray(p.reps) && Array.isArray(p.leads) && p.reps.length && p.leads.length) {
+          state.reps = p.reps;
+          state.leads = p.leads;
+          if (p.weights) state.weights = p.weights;
+          if (typeof p.darkMode === 'boolean') state.darkMode = p.darkMode;
+          if (typeof p.avgAssignmentTimeSec === 'number') state.avgAssignmentTimeSec = p.avgAssignmentTimeSec;
+          if (Array.isArray(p.auditLog)) state.auditLog = p.auditLog;
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderNotifications() {
+      const unread = state.notifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notif-badge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+
+      const list = document.getElementById('notif-list');
+      if (state.notifications.length === 0) {
+        list.innerHTML = `<div class="p-4 text-center text-zinc-400">No notifications</div>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <div class="p-3 ${n.unread ? 'bg-emerald-50/40' : 'bg-white'}">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="font-bold text-[10px] uppercase ${n.type === 'alert' ? 'text-rose-600' : n.type === 'success' ? 'text-emerald-700' : 'text-amber-700'}">${escapeHtml(n.type)}</span>
+            <span class="text-[10px] text-zinc-400">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="text-zinc-700 leading-snug">${escapeHtml(n.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMysteryBanner() {
+      const banner = document.getElementById('mystery-banner');
+      const onLeaveReps = state.reps.filter(r => r.status === 'on_leave');
+      const strandedLeads = state.leads.filter(l => isLeadStranded(l));
+      const strandedLakhs = strandedLeads.reduce((s, l) => s + l.valueLakhs, 0);
+
+      if (strandedLeads.length > 0) {
+        banner.className = 'panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-rose-600';
+        banner.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-600 text-white">Mystery Challenge</span>
+                  <span class="text-xs font-semibold text-rose-600">${onLeaveReps.length} Rep${onLeaveReps.length === 1 ? '' : 's'} Just Went On Leave</span>
+                </div>
+                <h1 class="font-heading text-sm sm:text-base font-bold text-zinc-900 mt-1">
+                  ${strandedLeads.length} High-Priority Lead${strandedLeads.length === 1 ? '' : 's'} (${formatINR(strandedLakhs)}) Need Immediate Reassignment
+                </h1>
+                <p class="text-xs text-zinc-500 mt-0.5">
+                  On Leave: <strong class="text-zinc-800">${onLeaveReps.map(r => escapeHtml(r.name)).join(' &amp; ')}</strong>. Run the AI Suitability Engine to route stranded accounts to optimal active specialists.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" id="banner-run-ai" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Run AI Reassignment
+              </button>
+              <button type="button" id="banner-reset" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-700 text-xs font-semibold transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        banner.className = 'panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-600';
+        banner.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-600 text-white">Continuity Secured</span>
+                  <span class="text-xs font-semibold text-emerald-700">${onLeaveReps.length} On-Leave Rep${onLeaveReps.length === 1 ? '' : 's'} Covered</span>
+                </div>
+                <h1 class="font-heading text-sm sm:text-base font-bold text-zinc-900 mt-1">
+                  All High-Priority Pharma Leads Intelligently Assigned
+                </h1>
+                <p class="text-xs text-zinc-500 mt-0.5">
+                  Zero stranded accounts. Open <strong>GenAI Copilot</strong> for compliant handoff drafts, or simulate another leave in <strong>Rep Routing</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" id="banner-open-accel" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+                <i data-lucide="bot" class="w-4 h-4"></i> Open GenAI Copilot
+              </button>
+              <button type="button" id="banner-reset" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-stone-200 hover:bg-stone-50 text-zinc-700 text-xs font-semibold transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Demo
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const btnRun = document.getElementById('banner-run-ai');
+      if (btnRun) btnRun.addEventListener('click', runIntelligentReassignment);
+      const btnReset = document.getElementById('banner-reset');
+      if (btnReset) btnReset.addEventListener('click', resetDemoScenario);
+      const btnAccel = document.getElementById('banner-open-accel');
+      if (btnAccel) btnAccel.addEventListener('click', () => switchTab('accelerator'));
+    }
+
+    function renderDashboard() {
+      const scored = state.leads.map(l => ({ ...l, score: computeLeadScore(l), prob: computeConversionProb(l) }));
+      const qualified = scored.filter(l => l.score >= 55);
+      const highPriority = scored.filter(l => l.score >= 75);
+      const stranded = scored.filter(l => isLeadStranded(l));
+      const stalled = scored.filter(l => l.daysInactive >= 8);
+      const totalLakhs = scored.reduce((s, l) => s + l.valueLakhs, 0);
+      const avgProb = scored.length ? Math.round(scored.reduce((s, l) => s + l.prob, 0) / scored.length) : 0;
+      const assignTimeLabel = state.avgAssignmentTimeSec < 60 ? `${state.avgAssignmentTimeSec}s (AI)` : `${Math.round(state.avgAssignmentTimeSec / 60)}m (Manual)`;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="panel rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs text-zinc-500 font-medium">
+            <span>Total Qualified Pipeline</span>
+            <i data-lucide="indian-rupee" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="font-heading text-2xl font-bold text-zinc-900 mt-1.5">${formatINR(totalLakhs)}</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">${qualified.length}/${scored.length} qualified &middot; ${highPriority.length} high-priority</div>
+        </div>
+
+        <div class="panel rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs text-zinc-500 font-medium">
+            <span>Stranded / Pending Leads</span>
+            <i data-lucide="${stranded.length ? 'shield-alert' : 'shield-check'}" class="w-4 h-4 ${stranded.length ? 'text-rose-600' : 'text-emerald-600'}"></i>
+          </div>
+          <div class="font-heading text-2xl font-bold ${stranded.length ? 'text-rose-600' : 'text-emerald-600'} mt-1.5">${stranded.length}</div>
+          <div class="text-[11px] ${stranded.length ? 'text-rose-600' : 'text-emerald-700'} font-semibold mt-1">Avg Assignment Time: ${assignTimeLabel}</div>
+        </div>
+
+        <div class="panel rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs text-zinc-500 font-medium">
+            <span>Predicted Conversion</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+          </div>
+          <div class="font-heading text-2xl font-bold text-zinc-900 mt-1.5">${avgProb}%</div>
+          <div class="text-[11px] text-zinc-500 font-medium mt-1">AI opportunity conversion forecast</div>
+        </div>
+
+        <div class="panel rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs text-zinc-500 font-medium">
+            <span>Stalled Deals (&ge;8d)</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <div class="font-heading text-2xl font-bold text-amber-600 mt-1.5">${stalled.length}</div>
+          <div class="text-[11px] text-zinc-500 font-medium mt-1">${detectDuplicatePairs().length} duplicate pair(s) flagged</div>
+        </div>
+      `;
+
+      const tickColor = state.darkMode ? '#a1a1aa' : '#52525b';
+      const gridColor = state.darkMode ? '#27272a' : '#f5f5f4';
+
+      document.getElementById('chart-pipeline-badge').textContent = `${formatINR(totalLakhs)} Total`;
+      const activeCount = state.reps.filter(r => r.status === 'active').length;
+      document.getElementById('chart-rep-badge').textContent = `${activeCount} Active / ${state.reps.length - activeCount} Leave`;
+
+      let assignedHP = 0, strandedV = 0, assignedOther = 0;
+      scored.forEach(l => {
+        if (isLeadStranded(l)) strandedV += l.valueLakhs;
+        else if (l.score >= 75) assignedHP += l.valueLakhs;
+        else assignedOther += l.valueLakhs;
+      });
+
+      const pCtx = document.getElementById('pipelineChart').getContext('2d');
+      if (pipelineChartInstance) pipelineChartInstance.destroy();
+      pipelineChartInstance = new Chart(pCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Assigned High-Priority', 'Stranded (On Leave)', 'Medium / Nurture'],
+          datasets: [{
+            data: [assignedHP, strandedV, assignedOther],
+            backgroundColor: ['#059669', '#e11d48', '#2563eb'],
+            borderWidth: 2,
+            borderColor: state.darkMode ? '#18181b' : '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 10, font: { family: 'Inter', size: 11 } } },
+            tooltip: { callbacks: { label: (c) => ` ${c.label}: ₹${c.raw} Lakhs` } }
+          }
+        }
+      });
+
+      const repLabels = state.reps.map(r => r.name.split(' ').slice(-1)[0] + (r.status === 'on_leave' ? ' (Leave)' : ''));
+      const cCtx = document.getElementById('capacityChart').getContext('2d');
+      if (capacityChartInstance) capacityChartInstance.destroy();
+      capacityChartInstance = new Chart(cCtx, {
+        type: 'bar',
+        data: {
+          labels: repLabels,
+          datasets: [
+            { label: 'Active Load', data: state.reps.map(r => r.status === 'active' ? getRepCurrentLoad(r.id) : 0), backgroundColor: '#059669', borderRadius: 5 },
+            { label: 'Stranded', data: state.reps.map(r => r.status === 'on_leave' ? state.leads.filter(l => l.assignedRepId === r.id).length : 0), backgroundColor: '#e11d48', borderRadius: 5 },
+            { label: 'Open Slots', data: state.reps.map(r => r.status === 'active' ? Math.max(0, r.maxCapacity - getRepCurrentLoad(r.id)) : 0), backgroundColor: state.darkMode ? '#3f3f46' : '#e7e5e4', borderRadius: 5 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 2, font: { size: 10 } } },
+            y: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { size: 10, weight: '600' } } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 10, font: { family: 'Inter', size: 11 } } } }
+        }
+      });
+
+      const terrMap = {};
+      scored.forEach(l => { terrMap[l.territory] = (terrMap[l.territory] || 0) + l.valueLakhs; });
+      const tCtx = document.getElementById('territoryChart').getContext('2d');
+      if (territoryChartInstance) territoryChartInstance.destroy();
+      territoryChartInstance = new Chart(tCtx, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(terrMap),
+          datasets: [{
+            label: 'Pipeline (₹ Lakhs)',
+            data: Object.values(terrMap),
+            backgroundColor: '#2563eb',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } },
+            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const tbody = document.getElementById('dashboard-priority-tbody');
+      const topLeads = scored
+        .filter(l => l.score >= 75 || l.daysInactive >= 8)
+        .sort((a, b) => (isLeadStranded(b) - isLeadStranded(a)) || (b.score - a.score));
+
+      tbody.innerHTML = topLeads.map(l => {
+        const rep = getRepById(l.assignedRepId);
+        const isStranded = isLeadStranded(l);
+        return `
+          <tr class="hover:bg-stone-50/70 transition">
+            <td class="py-2.5 pr-3">
+              <div class="font-semibold text-zinc-900 flex items-center gap-1.5">
+                <span>${escapeHtml(l.account)}</span>
+                ${l.daysInactive >= 8 ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800">Stalled ${l.daysInactive}d</span>` : ''}
+              </div>
+              <div class="text-[11px] text-zinc-500">${escapeHtml(l.orgType)} &middot; ${escapeHtml(l.therapy)} &middot; ${escapeHtml(l.territory)}</div>
+            </td>
+            <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">${l.score}</span></td>
+            <td class="py-2.5 px-2 font-semibold text-blue-600">${l.prob}%</td>
+            <td class="py-2.5 px-2 font-semibold text-zinc-800">${formatINR(l.valueLakhs)}</td>
+            <td class="py-2.5 px-2">
+              ${isStranded
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-100 text-rose-800">${rep ? escapeHtml(rep.name) + ' (Leave)' : 'Unassigned'}</span>`
+                : `<span class="font-semibold text-zinc-800">${escapeHtml(rep.name)}</span>`
+              }
+            </td>
+            <td class="py-2.5 pl-2 text-right">
+              <button type="button" data-accel-lead="${escapeHtml(l.id)}" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-zinc-900 hover:text-white text-zinc-800 font-semibold text-[11px] transition">Copilot</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-accel-lead]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedAcceleratorLeadId = btn.dataset.accelLead;
+          switchTab('accelerator');
+        });
+      });
+
+      const logEl = document.getElementById('audit-log-list');
+      const styleMap = {
+        alert: 'border-rose-200 bg-rose-50/70 text-rose-900',
+        success: 'border-emerald-200 bg-emerald-50/70 text-emerald-900',
+        info: 'border-stone-200 bg-stone-50 text-zinc-800'
+      };
+      logEl.innerHTML = state.auditLog.length
+        ? state.auditLog.map(item => `
+            <div class="p-3 rounded-xl border text-xs ${styleMap[item.type] || styleMap.info}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold leading-snug">${escapeHtml(item.title)}</span>
+                <span class="text-[10px] opacity-70 shrink-0">${escapeHtml(item.time)}</span>
+              </div>
+              <p class="text-[11px] opacity-85 mt-1 leading-relaxed">${escapeHtml(item.detail)}</p>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-zinc-400 text-center py-6">No events logged.</p>`;
+    }
+
+    function renderDuplicates() {
+      const pairs = detectDuplicatePairs();
+      document.getElementById('dup-count-badge').textContent = `${pairs.length} Pair${pairs.length === 1 ? '' : 's'} Found`;
+      const container = document.getElementById('duplicate-pairs-list');
+      if (pairs.length === 0) {
+        container.innerHTML = `
+          <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs text-emerald-800 font-semibold">
+            Zero duplicate leads detected! Your omnichannel CRM data is clean.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = pairs.map(({ primary, duplicate, confidence }) => `
+        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/60 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-900">${escapeHtml(primary.account)} (${escapeHtml(primary.territory)})</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-200 text-amber-900">${confidence}% Match</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-white border border-amber-100">
+              <div class="font-bold text-zinc-800">${escapeHtml(primary.id)} &middot; ${escapeHtml(primary.channel)}</div>
+              <div class="text-zinc-500">${escapeHtml(primary.contact)} &middot; ${formatINR(primary.valueLakhs)}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-white border border-amber-100">
+              <div class="font-bold text-zinc-800">${escapeHtml(duplicate.id)} &middot; ${escapeHtml(duplicate.channel)}</div>
+              <div class="text-zinc-500">${escapeHtml(duplicate.contact)} &middot; ${formatINR(duplicate.valueLakhs)}</div>
+            </div>
+          </div>
+          <button type="button" data-merge-p="${escapeHtml(primary.id)}" data-merge-d="${escapeHtml(duplicate.id)}" class="w-full py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[11px] transition">
+            Merge &amp; Consolidate Records
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-merge-p]').forEach(btn => {
+        btn.addEventListener('click', () => mergeDuplicatePair(btn.dataset.mergeP, btn.dataset.mergeD));
+      });
+    }
+
+    function syncWeightSliders() {
+      const w = state.weights;
+      const total = (w.potential + w.intent + w.engagement + w.fit + w.history) || 1;
+      ['potential', 'intent', 'engagement', 'fit', 'history'].forEach(k => {
+        document.getElementById(`w-${k}`).value = w[k];
+        document.getElementById(`w-${k}-val`).textContent = Math.round((w[k] / total) * 100) + '%';
+      });
+    }
+
+    function renderFullLeadsTable() {
+      syncWeightSliders();
+      const tbody = document.getElementById('full-leads-tbody');
+      const query = (document.getElementById('lead-search').value || '').trim().toLowerCase();
+      const pFilter = document.getElementById('filter-priority').value;
+      const sFilter = document.getElementById('filter-status').value;
+      const tFilter = document.getElementById('filter-therapy').value;
+      const activeReps = state.reps.filter(r => r.status === 'active');
+
+      const filtered = state.leads
+        .map(l => ({ ...l, score: computeLeadScore(l), prob: computeConversionProb(l) }))
+        .filter(l => {
+          const tier = getPriorityTier(l.score);
+          const stranded = isLeadStranded(l);
+          if (pFilter !== 'all' && tier !== pFilter) return false;
+          if (sFilter === 'stranded' && !stranded) return false;
+          if (sFilter === 'assigned' && stranded) return false;
+          if (sFilter === 'stalled' && l.daysInactive < 8) return false;
+          if (tFilter !== 'all' && l.therapy !== tFilter) return false;
+          if (query) {
+            const hay = `${l.account} ${l.contact} ${l.orgType} ${l.therapy} ${l.territory} ${l.channel}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.score - a.score);
+
+      document.getElementById('leads-count-label').textContent = `Showing ${filtered.length} of ${state.leads.length} leads`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-zinc-400">No leads match current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(l => {
+        const tier = getPriorityTier(l.score);
+        const stranded = isLeadStranded(l);
+        const rep = getRepById(l.assignedRepId);
+        const tierCls = tier === 'High' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : tier === 'Medium' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-stone-100 text-zinc-700 border-stone-200';
+        const consentCls = l.consent === 'Opted-In' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800';
+
+        const repOptions = activeReps.map(r => {
+          const ev = computeSuitability(l, r);
+          return `<option value="${escapeHtml(r.id)}" ${l.assignedRepId === r.id ? 'selected' : ''}>${escapeHtml(r.name)} (${ev.total}% fit)</option>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-stone-50/70 transition">
+            <td class="py-3 pr-3">
+              <div class="font-bold text-zinc-900">${escapeHtml(l.account)}</div>
+              <div class="text-[11px] text-zinc-500">${escapeHtml(l.contact)} &middot; ${escapeHtml(l.role)}</div>
+            </td>
+            <td class="py-3 px-2.5">
+              <span class="px-1.5 py-0.5 rounded bg-stone-100 text-zinc-700 font-semibold text-[10px]">${escapeHtml(l.orgType)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold text-[10px]">${escapeHtml(l.therapy)}</span>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${escapeHtml(l.territory)} &middot; ${escapeHtml(l.channel)}</div>
+            </td>
+            <td class="py-3 px-2.5">
+              <div class="font-bold text-zinc-900">${formatINR(l.valueLakhs)}</div>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ${consentCls}">${escapeHtml(l.consent)}</span>
+            </td>
+            <td class="py-3 px-2.5 min-w-[165px]">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${tierCls}">${l.score} &middot; ${tier}</span>
+                <span class="text-[10px] font-semibold text-blue-600">${l.prob}% conv</span>
+              </div>
+              <div class="w-full bg-stone-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div class="h-full rounded-full ${tier === 'High' ? 'bg-emerald-600' : tier === 'Medium' ? 'bg-blue-500' : 'bg-zinc-400'}" style="width: ${l.score}%"></div>
+              </div>
+              <div class="text-[10px] text-zinc-400 mt-1">Pot:${l.potentialScore} Int:${l.intentScore} Eng:${l.engagementScore} Fit:${l.fitScore}</div>
+            </td>
+            <td class="py-3 px-2.5 min-w-[195px]">
+              ${stranded
+                ? `<div class="text-[10px] font-bold text-rose-600 mb-1">${rep ? escapeHtml(rep.name) + ' (On Leave)' : 'Unassigned'}</div>`
+                : `<div class="text-[10px] text-zinc-500 mb-1 truncate max-w-[190px]" title="${escapeHtml(l.matchReason)}">${escapeHtml(l.matchReason)}</div>`
+              }
+              <select data-reassign-lead="${escapeHtml(l.id)}" class="w-full text-[11px] rounded-lg border ${stranded ? 'border-rose-300 bg-rose-50/50' : 'border-stone-200 bg-white'} px-2 py-1">
+                ${stranded ? `<option value="" selected disabled>Assign active rep...</option>` : ''}
+                ${repOptions}
+              </select>
+            </td>
+            <td class="py-3 pl-2.5 text-right">
+              <button type="button" data-open-accel="${escapeHtml(l.id)}" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-zinc-900 hover:text-white text-zinc-800 font-semibold text-[11px] transition">Copilot</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-reassign-lead]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          if (e.target.value) manualReassignLead(sel.dataset.reassignLead, e.target.value);
+        });
+      });
+      tbody.querySelectorAll('[data-open-accel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedAcceleratorLeadId = btn.dataset.openAccel;
+          switchTab('accelerator');
+        });
+      });
+    }
+
+    function renderRepsAndMatrix() {
+      const grid = document.getElementById('reps-grid');
+      grid.innerHTML = state.reps.map(rep => {
+        const isLeave = rep.status === 'on_leave';
+        const owned = state.leads.filter(l => l.assignedRepId === rep.id);
+        const load = isLeave ? owned.length : getRepCurrentLoad(rep.id);
+        const pct = Math.min(100, Math.round((load / rep.maxCapacity) * 100));
+
+        return `
+          <div class="panel rounded-2xl p-4 flex flex-col justify-between ${isLeave ? 'border-rose-300' : ''}">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-zinc-900">${escapeHtml(rep.name)} <span class="text-[10px] font-medium text-zinc-500">${escapeHtml(rep.credentials)}</span></h3>
+                  <p class="text-[11px] text-zinc-500">${escapeHtml(rep.title)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${isLeave ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+                  ${isLeave ? 'On Leave' : 'Active'}
+                </span>
+              </div>
+              ${isLeave ? `<div class="mt-2 text-[11px] font-medium text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-lg">${escapeHtml(rep.leaveReason)}</div>` : ''}
+              <div class="mt-2.5 flex flex-wrap gap-1">
+                ${rep.specialties.map(s => `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-semibold">${escapeHtml(s)}</span>`).join('')}
+                ${rep.territories.map(t => `<span class="px-1.5 py-0.5 rounded bg-stone-100 text-zinc-600 text-[10px] font-medium">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-stone-200 space-y-1.5 text-[11px]">
+                <div class="flex justify-between"><span class="text-zinc-500">Win Rate</span><span class="font-bold text-zinc-800">${rep.winRate}%</span></div>
+                <div class="flex justify-between"><span class="text-zinc-500">${isLeave ? 'Stranded Leads' : 'Workload / Capacity'}</span><span class="font-bold text-zinc-800">${load} / ${rep.maxCapacity}</span></div>
+                <div class="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full ${isLeave ? 'bg-rose-500' : pct >= 90 ? 'bg-amber-500' : 'bg-emerald-600'}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3.5 pt-2.5 border-t border-stone-200 flex items-center justify-between">
+              <span class="text-[11px] text-zinc-500">${owned.length} lead(s)</span>
+              <button type="button" data-toggle-leave="${escapeHtml(rep.id)}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold transition ${isLeave ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200'}">
+                ${isLeave ? 'Return Active' : 'Simulate Leave'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-toggle-leave]').forEach(btn => {
+        btn.addEventListener('click', () => toggleRepLeaveStatus(btn.dataset.toggleLeave));
+      });
+
+      const table = document.getElementById('suitability-matrix-table');
+      const activeReps = state.reps.filter(r => r.status === 'active');
+      const hpLeads = state.leads.map(l => ({ ...l, score: computeLeadScore(l) })).filter(l => l.score >= 75).sort((a, b) => b.score - a.score);
+
+      if (!activeReps.length) {
+        table.innerHTML = `<tbody><tr><td class="py-6 text-center text-rose-600 font-semibold">All reps are on leave.</td></tr></tbody>`;
+        return;
+      }
+
+      table.innerHTML = `
+        <thead>
+          <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase text-zinc-500">
+            <th class="py-2 pr-3">High-Priority Lead</th>
+            ${activeReps.map(r => `<th class="py-2 px-2 text-center">${escapeHtml(r.name)}<div class="text-[10px] font-normal normal-case text-zinc-400">${escapeHtml(r.territories[0])}</div></th>`).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200/70">
+          ${hpLeads.map(l => {
+            const evals = activeReps.map(r => ({ rep: r, ev: computeSuitability(l, r) }));
+            const maxS = Math.max(...evals.map(x => x.ev.total));
+            return `
+              <tr class="hover:bg-stone-50/70">
+                <td class="py-2.5 pr-3">
+                  <div class="font-semibold text-zinc-900">${escapeHtml(l.account)}</div>
+                  <div class="text-[10px] text-zinc-500">${escapeHtml(l.therapy)} &middot; ${escapeHtml(l.territory)}</div>
+                </td>
+                ${evals.map(({ rep, ev }) => {
+                  const isAssigned = l.assignedRepId === rep.id;
+                  const isBest = ev.total === maxS;
+                  return `
+                    <td class="py-2.5 px-2 text-center">
+                      <button type="button" data-matrix-lead="${escapeHtml(l.id)}" data-matrix-rep="${escapeHtml(rep.id)}"
+                        class="px-2.5 py-1 rounded-lg font-bold text-xs border transition ${isAssigned ? 'bg-emerald-600 text-white border-emerald-600' : isBest ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100' : 'bg-white text-zinc-600 border-stone-200 hover:bg-stone-50'}"
+                        title="${escapeHtml(ev.reasons.join(', '))}">
+                        ${ev.total}% ${isAssigned ? '&#10003;' : ''}
+                      </button>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      `;
+
+      table.querySelectorAll('[data-matrix-lead]').forEach(btn => {
+        btn.addEventListener('click', () => manualReassignLead(btn.dataset.matrixLead, btn.dataset.matrixRep));
+      });
+    }
+
+    function generateOutreachDraft(lead, rep, tone) {
+      const repName = rep && rep.status === 'active' ? `${rep.name} (${rep.credentials})` : '[Pending Active Rep]';
+      if (lead.consent !== 'Opted-In' && tone !== 'handoff') {
+        return `⚠️ COMPLIANCE NOTICE (${lead.consent}): Promotional outreach is restricted for ${lead.account}. Send only a non-promotional Medical Science Liaison (MSL) scientific response or request explicit opt-in consent first.`;
+      }
+      if (tone === 'handoff') {
+        const prev = lead.previousRepId ? getRepById(lead.previousRepId) : null;
+        return `Subject: Dedicated ${lead.therapy} Continuity — ${lead.account}\n\nDear ${lead.contact},\n\n${prev ? `${prev.name} is temporarily away on leave, and I am stepping in immediately as your dedicated ${lead.therapy} specialist to ensure zero disruption to your ${lead.stage} timeline.` : `Thank you for your recent ${lead.intent.toLowerCase()} regarding our ${lead.therapy} portfolio.`}\n\nI have reviewed your ${lead.orgType.toLowerCase()} requirements in ${lead.territory} and would welcome a brief 15-minute product discussion this week.\n\nWarm regards,\n${repName}\nPharmaLead AI Life Sciences Team`;
+      }
+      return `Subject: ${lead.therapy} Clinical Evidence & Meeting Prep — ${lead.account}\n\nDear ${lead.contact},\n\nAhead of your upcoming ${lead.stage}, I have prepared a concise clinical dossier and institutional pricing overview tailored for ${lead.account} (${lead.territory}).\n\nPlease let me know a suitable slot this week for a live product walkthrough with our clinical specialist.\n\nBest regards,\n${repName}`;
+    }
+
+    function renderAccelerator() {
+      const listEl = document.getElementById('accelerator-lead-list');
+      const detailEl = document.getElementById('accelerator-detail');
+      const sorted = state.leads.map(l => ({ ...l, score: computeLeadScore(l) })).sort((a, b) => b.score - a.score);
+
+      if (!sorted.find(l => l.id === state.selectedAcceleratorLeadId) && sorted.length) {
+        state.selectedAcceleratorLeadId = sorted[0].id;
+      }
+
+      listEl.innerHTML = sorted.map(l => {
+        const sel = l.id === state.selectedAcceleratorLeadId;
+        const stranded = isLeadStranded(l);
+        return `
+          <button type="button" data-select-accel="${escapeHtml(l.id)}"
+            class="w-full text-left p-2.5 rounded-xl border transition ${sel ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-stone-200 hover:bg-stone-50'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-xs text-zinc-900 truncate">${escapeHtml(l.account)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-stone-100">${l.score}</span>
+            </div>
+            <div class="flex items-center justify-between mt-1 text-[10px] text-zinc-500">
+              <span>${escapeHtml(l.therapy)} &middot; ${escapeHtml(l.territory)}</span>
+              ${stranded ? `<span class="text-rose-600 font-bold">Stranded</span>` : `<span class="text-emerald-700 font-semibold">${formatINR(l.valueLakhs)}</span>`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-select-accel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedAcceleratorLeadId = btn.dataset.selectAccel;
+          renderAccelerator();
+          lucide.createIcons();
+        });
+      });
+
+      const lead = state.leads.find(l => l.id === state.selectedAcceleratorLeadId);
+      if (!lead) return;
+
+      const score = computeLeadScore(lead);
+      const prob = computeConversionProb(lead);
+      const rep = getRepById(lead.assignedRepId);
+      const draft = generateOutreachDraft(lead, rep, state.emailTone);
+
+      detailEl.innerHTML = `
+        <div class="panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">AI Score ${score}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800">${prob}% Conv. Prob</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${lead.consent === 'Opted-In' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${escapeHtml(lead.consent)}</span>
+              </div>
+              <h3 class="text-base font-heading font-bold text-zinc-900 mt-1.5">${escapeHtml(lead.account)}</h3>
+              <p class="text-[11px] text-zinc-500">${escapeHtml(lead.contact)} (${escapeHtml(lead.role)}) &middot; ${escapeHtml(lead.territory)}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold text-emerald-700">${formatINR(lead.valueLakhs)}</div>
+              <div class="text-[10px] text-zinc-500">${rep ? escapeHtml(rep.name) : 'Unassigned'}</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-blue-50/75 border border-blue-200 text-xs text-blue-950 leading-relaxed">
+            <div class="font-bold text-[11px] text-blue-800 mb-0.5 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> GenAI Executive Summary &amp; Next Best Action</div>
+            "${escapeHtml(lead.account)} has shown strong interest in the ${escapeHtml(lead.therapy.toLowerCase())} portfolio (${escapeHtml(lead.intent)} via ${escapeHtml(lead.channel)}). The lead holds a qualification score of ${score}/100 in the ${escapeHtml(lead.territory)} territory. ${isLeadStranded(lead) ? 'Urgent: Current owner is on leave — reassign immediately to prevent pipeline slippage.' : `Recommended action: Proceed with ${escapeHtml(rep.name)} to schedule a product discussion within 48 hours.`}"
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Meeting Prep &amp; Acceleration Checklist</h4>
+            ${lead.checklist.map(item => `
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-stone-200 hover:bg-stone-50 cursor-pointer text-xs">
+                <input type="checkbox" data-check-item="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} class="mt-0.5 rounded text-emerald-600" />
+                <span class="${item.done ? 'line-through text-zinc-400' : 'text-zinc-800 font-medium'}">${escapeHtml(item.text)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-zinc-900">Compliant Communication Draft</h4>
+            <div class="flex gap-1 bg-stone-100 p-0.5 rounded-lg">
+              <button type="button" data-tone="handoff" class="px-2 py-1 rounded-md text-[10px] font-semibold ${state.emailTone === 'handoff' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500'}">Warm Handoff</button>
+              <button type="button" data-tone="clinical" class="px-2 py-1 rounded-md text-[10px] font-semibold ${state.emailTone === 'clinical' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500'}">Clinical Follow-up</button>
+            </div>
+          </div>
+          <textarea id="ai-email-textarea" rows="6" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs leading-relaxed">${escapeHtml(draft)}</textarea>
+          <button type="button" id="btn-copy-email" class="w-full py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition">Copy Draft to Clipboard</button>
+        </div>
+      `;
+
+      detailEl.querySelectorAll('[data-check-item]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const t = lead.checklist.find(c => c.id === cb.dataset.checkItem);
+          if (t) { t.done = cb.checked; persistState(); renderAccelerator(); lucide.createIcons(); }
+        });
+      });
+      detailEl.querySelectorAll('[data-tone]').forEach(btn => {
+        btn.addEventListener('click', () => { state.emailTone = btn.dataset.tone; renderAccelerator(); lucide.createIcons(); });
+      });
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('ai-email-textarea').value, 'Draft copied to clipboard!');
+      });
+
+      renderCopilotChat();
+    }
+
+    function renderCopilotChat() {
+      const box = document.getElementById('copilot-messages');
+      box.innerHTML = state.copilotMessages.map(m => `
+        <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[88%] px-3 py-2 rounded-xl leading-relaxed ${m.sender === 'user' ? 'bg-emerald-600 text-white' : 'bg-stone-100 text-zinc-800'}">
+            ${escapeHtml(m.text)}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function answerCopilotQuery(q) {
+      const low = q.toLowerCase();
+      const stranded = state.leads.filter(l => isLeadStranded(l));
+      const stalled = state.leads.filter(l => l.daysInactive >= 8);
+      const activeReps = state.reps.filter(r => r.status === 'active');
+
+      const matchedLead = state.leads.find(l => low.includes(l.account.toLowerCase().split(' ')[0]) && l.account.toLowerCase().split(' ')[0].length > 2);
+
+      if (low.includes('stranded') || low.includes('leave') || low.includes('unassigned')) {
+        if (stranded.length === 0) return 'Good news! All leads are currently assigned to active representatives with zero stranded high-priority deals.';
+        return `There are ${stranded.length} stranded leads totaling ${formatINR(stranded.reduce((s, l) => s + l.valueLakhs, 0))}: ${stranded.map(l => `${l.account} (${l.territory}, Score ${computeLeadScore(l)})`).join('; ')}. Click "Run AI Reassignment" in the banner to route them automatically.`;
+      }
+      if (low.includes('stalled') || low.includes('risk')) {
+        if (stalled.length === 0) return 'No opportunities are currently flagged as stalled.';
+        return `${stalled.length} opportunities are stalled (8+ days inactive): ${stalled.map(l => `${l.account} (${l.daysInactive}d inactive, ${computeConversionProb(l)}% conv. prob)`).join('; ')}. Recommend immediate follow-up or MSL engagement.`;
+      }
+      if (low.includes('capacity') || low.includes('rep')) {
+        return `Active reps (${activeReps.length}): ` + activeReps.map(r => `${r.name} (${getRepCurrentLoad(r.id)}/${r.maxCapacity} load, ${r.specialties.join('/')})`).join(' | ');
+      }
+      if (matchedLead) {
+        const sc = computeLeadScore(matchedLead);
+        const rep = getRepById(matchedLead.assignedRepId);
+        return `${matchedLead.account} (${matchedLead.orgType}, ${matchedLead.territory}) — Interest: ${matchedLead.therapy}, Est. Value: ${formatINR(matchedLead.valueLakhs)}, AI Score: ${sc}/100, Conversion Prob: ${computeConversionProb(matchedLead)}%, Consent: ${matchedLead.consent}. Owner: ${rep ? rep.name + (rep.status === 'on_leave' ? ' [ON LEAVE]' : '') : 'Unassigned'}.`;
+      }
+      return `I currently track ${state.leads.length} pharma leads (${formatINR(state.leads.reduce((s, l) => s + l.valueLakhs, 0))} total), ${stranded.length} stranded on-leave leads, and ${stalled.length} stalled opportunities. Ask me about any hospital, stranded leads, stalled deals, or rep capacity!`;
+    }
+
+    // =========================================================================
+    // NLP ENRICHMENT PARSER
+    // =========================================================================
+    function runNLPEnrichment() {
+      const raw = (document.getElementById('nlp-raw-input').value || '').trim();
+      if (!raw) {
+        showToast('Paste an inquiry or click one of the sample buttons first.', 'warning');
+        return;
+      }
+      const low = raw.toLowerCase();
+
+      let orgType = 'Hospital';
+      if (low.includes('lab') || low.includes('diagnostic') || low.includes('pathology')) orgType = 'Diagnostic Lab';
+      else if (low.includes('distributor') || low.includes('supply') || low.includes('channel')) orgType = 'Distributor';
+      else if (low.includes('clinic')) orgType = 'Clinic';
+      else if (low.includes('pharmacy')) orgType = 'Pharmacy';
+      else if (low.includes('research') || low.includes('institute')) orgType = 'Research Institute';
+
+      let therapy = 'Oncology';
+      if (low.includes('cardio') || low.includes('heart')) therapy = 'Cardiology';
+      else if (low.includes('vaccine') || low.includes('immuniz')) therapy = 'Vaccines';
+      else if (low.includes('rare') || low.includes('orphan')) therapy = 'Rare Diseases';
+      else if (low.includes('neuro') || low.includes('cns')) therapy = 'Neurology';
+      else if (low.includes('diagnostic') || low.includes('assay') || low.includes('testing')) therapy = 'Diagnostics';
+
+      let territory = 'Bengaluru';
+      if (low.includes('mumbai')) territory = 'Mumbai';
+      else if (low.includes('hyderabad')) territory = 'Hyderabad';
+      else if (low.includes('chennai')) territory = 'Chennai';
+      else if (low.includes('delhi')) territory = 'Delhi NCR';
+      else if (low.includes('shivamogga') || low.includes('mysuru') || low.includes('shimoga')) territory = 'Shivamogga & Mysuru';
+
+      let intent = 'Product Inquiry';
+      if (low.includes('demo') || low.includes('walkthrough')) intent = 'Demo Request';
+      else if (low.includes('quote') || low.includes('quotation') || low.includes('pricing') || low.includes('rfp')) intent = 'Quotation Request';
+
+      const drMatch = raw.match(/Dr\.\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?/);
+      const orgMatch = raw.match(/([A-Z][A-Za-z&\s]+(?:Hospital|Diagnostics|Labs|Lab|Clinic|Institute|Distributors|Pharma|Center))/);
+      const valMatch = raw.match(/(\d{2,3})\s*(?:lakh|lakhs|L)/i);
+
+      document.getElementById('cap-org').value = orgMatch ? orgMatch[1].trim() : 'New Healthcare Account';
+      document.getElementById('cap-contact').value = drMatch ? drMatch[0].trim() : 'Dr. Clinical Lead';
+      document.getElementById('cap-org-type').value = orgType;
+      document.getElementById('cap-therapy').value = therapy;
+      document.getElementById('cap-territory').value = territory;
+      document.getElementById('cap-intent').value = intent;
+      if (valMatch) document.getElementById('cap-value').value = Number(valMatch[1]);
+
+      showToast(`AI extracted: ${orgType} · ${therapy} · ${territory} (${intent}).`, 'success');
+    }
+
+    // =========================================================================
+    // NAVIGATION, CLIPBOARD & EXPORTS
+    // =========================================================================
+    function copyTextSafe(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg, 'success')).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg, 'success'); } catch (e) {}
+      ta.remove();
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['dashboard', 'capture', 'leads', 'routing', 'accelerator', 'data'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabId);
+      });
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('theme-dark', state.darkMode);
+      renderNotifications();
+      renderMysteryBanner();
+      if (state.activeTab === 'dashboard') renderDashboard();
+      else if (state.activeTab === 'capture') renderDuplicates();
+      else if (state.activeTab === 'leads') renderFullLeadsTable();
+      else if (state.activeTab === 'routing') renderRepsAndMatrix();
+      else if (state.activeTab === 'accelerator') renderAccelerator();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.jump)));
+      document.getElementById('btn-view-all-leads').addEventListener('click', () => switchTab('leads'));
+      document.getElementById('btn-routing-run-ai').addEventListener('click', runIntelligentReassignment);
+      document.getElementById('btn-header-quick-assign').addEventListener('click', runIntelligentReassignment);
+      document.getElementById('btn-clear-log').addEventListener('click', () => { state.auditLog = []; persistState(); renderDashboard(); });
+
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        persistState();
+        renderAll();
+      });
+
+      const bgModal = document.getElementById('background-modal');
+      document.getElementById('btn-open-background').addEventListener('click', () => bgModal.classList.remove('hidden'));
+      document.getElementById('btn-close-background').addEventListener('click', () => bgModal.classList.add('hidden'));
+      document.getElementById('btn-close-bg-bottom').addEventListener('click', () => bgModal.classList.add('hidden'));
+
+      document.getElementById('rbac-role-select').addEventListener('change', (e) => {
+        state.role = e.target.value;
+        showToast(`Switched RBAC view to ${e.target.options[e.target.selectedIndex].text}.`, 'info');
+      });
+
+      const notifPanel = document.getElementById('notif-panel');
+      document.getElementById('btn-notifications').addEventListener('click', () => notifPanel.classList.toggle('hidden'));
+      document.getElementById('btn-mark-read').addEventListener('click', () => {
+        state.notifications.forEach(n => { n.unread = false; });
+        renderNotifications();
+      });
+
+      const samples = {
+        '1': 'Inquiry from Manipal Oncology Hospital in Bengaluru. Dr. Kavitha Nair requested a live product demo for our oncology diagnostics portfolio. Estimated annual requirement is 110 Lakhs.',
+        '2': 'Met Dr. Suresh Rao from MedQuest Diagnostic Lab in Hyderabad at India MedTech Expo. Interested in companion diagnostic testing assays and requested quotation for 75 Lakhs.',
+        '3': 'Inbound distributor inquiry from Western Pharma Supply Distributors in Mumbai. Asking for vaccine cold-chain quotation and volume pricing worth 130 Lakhs.'
+      };
+      document.querySelectorAll('[data-sample-text]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('nlp-raw-input').value = samples[btn.dataset.sampleText];
+          runNLPEnrichment();
+        });
+      });
+      document.getElementById('btn-run-nlp').addEventListener('click', runNLPEnrichment);
+
+      document.getElementById('capture-lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const intent = document.getElementById('cap-intent').value;
+        const val = Number(document.getElementById('cap-value').value) || 50;
+        const lead = {
+          id: 'PL-' + (Date.now() % 1000),
+          account: document.getElementById('cap-org').value.trim(),
+          contact: document.getElementById('cap-contact').value.trim(),
+          role: 'Clinical / Procurement Lead',
+          orgType: document.getElementById('cap-org-type').value,
+          therapy: document.getElementById('cap-therapy').value,
+          territory: document.getElementById('cap-territory').value,
+          channel: document.getElementById('cap-channel').value,
+          intent,
+          valueLakhs: val,
+          stage: intent === 'Demo Request' ? 'Technical Evaluation' : 'Formulary Evaluation',
+          daysInactive: 0,
+          consent: document.getElementById('cap-consent').checked ? 'Opted-In' : 'Pending Consent',
+          potentialScore: Math.min(98, Math.max(45, Math.round(45 + val * 0.4))),
+          intentScore: intent === 'Demo Request' ? 92 : intent === 'Quotation Request' ? 88 : 74,
+          engagementScore: 84,
+          fitScore: 88,
+          historyScore: 76,
+          assignedRepId: null,
+          previousRepId: null,
+          matchScore: null,
+          matchReason: 'Newly captured lead.',
+          checklist: [
+            { id: 'cn1', text: 'Complete initial clinical qualification & consent check', done: false },
+            { id: 'cn2', text: 'Schedule product demonstration with assigned specialist', done: false }
+          ]
+        };
+
+        if (document.getElementById('cap-auto-assign').checked) {
+          const active = state.reps.filter(r => r.status === 'active');
+          let best = null, bestEv = null;
+          active.forEach(r => {
+            const ev = computeSuitability(lead, r);
+            if (!bestEv || ev.total > bestEv.total) { bestEv = ev; best = r; }
+          });
+          if (best) {
+            lead.assignedRepId = best.id;
+            lead.matchScore = bestEv.total;
+            lead.matchReason = `${bestEv.total}% AI match (${bestEv.reasons.join(' · ')})`;
+          }
+        }
+
+        state.leads.unshift(lead);
+        addNotification('success', `Captured & qualified ${lead.account} (Score ${computeLeadScore(lead)}).`);
+        state.auditLog.unshift({
+          time: nowTime(),
+          type: 'success',
+          title: `Lead Captured: ${lead.account}`,
+          detail: lead.assignedRepId ? `Auto-routed to ${getRepById(lead.assignedRepId).name} (${lead.matchScore}% fit).` : 'Added to pending queue.'
+        });
+        e.target.reset();
+        document.getElementById('nlp-raw-input').value = '';
+        persistState();
+        renderAll();
+        showToast(`Captured ${lead.account} (AI Score: ${computeLeadScore(lead)})!`, 'success');
+      });
+
+      ['potential', 'intent', 'engagement', 'fit', 'history'].forEach(k => {
+        document.getElementById(`w-${k}`).addEventListener('input', (e) => {
+          state.weights[k] = Number(e.target.value);
+          persistState();
+          renderFullLeadsTable();
+        });
+      });
+      document.getElementById('btn-reset-weights').addEventListener('click', () => {
+        state.weights = { potential: 25, intent: 25, engagement: 20, fit: 15, history: 15 };
+        persistState();
+        renderFullLeadsTable();
+        showToast('Qualification weights reset to default.', 'info');
+      });
+
+      ['lead-search', 'filter-priority', 'filter-status', 'filter-therapy'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderFullLeadsTable);
+        document.getElementById(id).addEventListener('change', renderFullLeadsTable);
+      });
+
+      document.querySelectorAll('[data-copilot-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.copilotQ;
+          state.copilotMessages.push({ sender: 'user', text: q });
+          state.copilotMessages.push({ sender: 'ai', text: answerCopilotQuery(q) });
+          renderCopilotChat();
+        });
+      });
+      document.getElementById('copilot-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('copilot-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        state.copilotMessages.push({ sender: 'user', text: q });
+        state.copilotMessages.push({ sender: 'ai', text: answerCopilotQuery(q) });
+        inp.value = '';
+        renderCopilotChat();
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const headers = ['ID', 'Organization', 'Contact', 'OrgType', 'Therapy', 'Territory', 'Channel', 'Intent', 'ValueLakhs', 'AIScore', 'ConvProb', 'Consent', 'AssignedRep', 'MatchReason'];
+        const rows = state.leads.map(l => {
+          const rep = getRepById(l.assignedRepId);
+          return [l.id, l.account, l.contact, l.orgType, l.therapy, l.territory, l.channel, l.intent, l.valueLakhs, computeLeadScore(l), computeConversionProb(l) + '%', l.consent, rep ? rep.name : 'Unassigned', l.matchReason || '']
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+        downloadFile([headers.join(','), ...rows].join('\n'), 'pharmalead-ai-assignments.csv', 'text/csv;charset=utf-8;');
+        showToast('Exported PharmaLead AI assignments CSV.', 'success');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        downloadFile(JSON.stringify({ reps: state.reps, leads: state.leads, weights: state.weights, auditLog: state.auditLog }, null, 2), 'pharmalead-ai-state.json', 'application/json');
+        showToast('Exported full JSON state.', 'success');
+      });
+
+      document.getElementById('btn-download-template').addEventListener('click', () => {
+        const csv = 'account,contact,orgType,therapy,territory,channel,intent,valueLakhs\n"Apollo Oncology Center","Dr. Meenakshi Rao","Hospital","Oncology","Bengaluru","Website Inquiry","Demo Request",120\n"Fortis Diagnostics Lab","Dr. K. Sharma","Diagnostic Lab","Diagnostics","Mumbai","Medical Conference","Quotation Request",85';
+        downloadFile(csv, 'pharmalead-sample-import.csv', 'text/csv;charset=utf-8;');
+        showToast('Downloaded sample CSV template.', 'info');
+      });
+
+      document.getElementById('btn-download-readme').addEventListener('click', () => {
+        const md = `# PharmaLead AI\n\nAI-Powered Lead Qualification, Intelligent Assignment and Opportunity Acceleration for the Life Sciences & Pharmaceutical Industry.\n\n## Core Modules\n1. **Intelligent Lead Capture & NLP Enrichment** — Multi-channel intake, unstructured text extraction, and automatic Duplicate Detection & Consolidation.\n2. **AI-Based Lead Qualification & Explainable Scoring** — Configurable 5-factor weighted scoring engine with conversion probability prediction.\n3. **Intelligent Lead Assignment & Leave Handling** — 5-factor suitability engine (Specialty 35%, Territory 25%, Segment 15%, Capacity 15%, Win Rate 10%) that automatically reassigns stranded high-priority leads when representatives go on leave.\n4. **Opportunity Acceleration & GenAI Sales Copilot** — Executive summaries, next-best-action checklists, compliance-aware email drafts, and interactive Q&A copilot.\n5. **Predictive Analytics & Management Dashboard** — Live KPIs, stalled deal detection, Chart.js analytics, RBAC role switcher, notification center, and audit trail.\n\n## Running Locally / Deploying Publicly\n- Open \`index.html\` directly in any modern browser (zero backend dependencies).\n- Deploy publicly via GitHub Pages (\`Settings -> Pages -> Deploy from main\`) or Netlify Drop.\n`;
+        downloadFile(md, 'README.md', 'text/markdown;charset=utf-8;');
+        showToast('Downloaded README.md!', 'success');
+      });
+
+      document.getElementById('btn-trigger-upload').addEventListener('click', () => document.getElementById('file-import-input').click());
+      document.getElementById('file-import-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || '');
+            let items = [];
+            if (file.name.toLowerCase().endsWith('.json')) {
+              items = JSON.parse(text);
+            } else {
+              const lines = text.trim().split(/\r?\n/);
+              const hdrs = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+              items = lines.slice(1).map(ln => {
+                const cols = ln.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || ln.split(',');
+                const o = {};
+                hdrs.forEach((h, i) => { o[h] = (cols[i] || '').replace(/^"|"$/g, '').trim(); });
+                return o;
+              });
+            }
+            let added = 0;
+            items.forEach((r, idx) => {
+              if (!r.account) return;
+              state.leads.unshift({
+                id: 'PL-IMP-' + (Date.now() + idx).toString().slice(-3),
+                account: r.account,
+                contact: r.contact || 'Clinical Stakeholder',
+                role: 'Healthcare Lead',
+                orgType: r.orgType || 'Hospital',
+                therapy: r.therapy || 'Oncology',
+                territory: r.territory || 'Bengaluru',
+                channel: r.channel || 'CRM Import',
+                intent: r.intent || 'Product Inquiry',
+                valueLakhs: Number(r.valueLakhs) || 65,
+                stage: 'Formulary Evaluation',
+                daysInactive: 0,
+                consent: 'Opted-In',
+                potentialScore: 82,
+                intentScore: 84,
+                engagementScore: 78,
+                fitScore: 85,
+                historyScore: 75,
+                assignedRepId: null,
+                previousRepId: null,
+                matchScore: null,
+                matchReason: 'Imported — ready for AI assignment.',
+                checklist: [{ id: 'ci1', text: 'Run initial qualification & rep handoff', done: false }]
+              });
+              added++;
+            });
+            if (added) {
+              persistState();
+              switchTab('dashboard');
+              showToast(`Imported ${added} lead(s). Click "Run AI Reassignment" to route them!`, 'success');
+            } else {
+              showToast('No valid rows found in file.', 'error');
+            }
+          } catch (err) {
+            showToast('Could not parse uploaded file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
